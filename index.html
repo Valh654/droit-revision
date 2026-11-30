@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Droit</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F2F3F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0C14" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Droit">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root{
+  --bg:#F2F3F7;--surface:#FFFFFF;--ink:#1A1C2E;--ink2:#5B5F77;--line:#E3E5EE;
+  --acc:#000091;--acc-ink:#FFFFFF;--acc-soft:#E8E8FF;
+  --ok:#18753C;--ok-soft:#E3F4E8;--ko:#CE0500;--ko-soft:#FDE8E7;--warn:#B34000;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,Roboto,sans-serif;
+  --serif:ui-serif,"New York","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --tab:56px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0C0C14;--surface:#171722;--ink:#ECECF6;--ink2:#9A9CB5;--line:#26263A;
+  --acc:#9A9AFF;--acc-ink:#0C0C14;--acc-soft:#23234F;
+  --ok:#5AD18A;--ok-soft:#10301E;--ko:#FF7B72;--ko-soft:#3A1614;--warn:#FFA766;
+}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:16px/1.4 var(--sans);-webkit-text-size-adjust:100%}
+body{overscroll-behavior-y:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:8px}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+#main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-top:env(safe-area-inset-top)}
+#main.noscroll{overflow:hidden}
+#tabs{display:flex;border-top:1px solid var(--line);background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);padding-bottom:env(safe-area-inset-bottom)}
+#tabs.hide{display:none}
+#tabs button{flex:1;height:var(--tab);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:var(--ink2);text-align:center}
+#tabs button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#tabs button[aria-current=page]{color:var(--acc)}
+.page{padding:20px 20px 40px;max-width:560px;margin:0 auto}
+h1{font-size:34px;line-height:1.1;margin:8px 0 4px;font-weight:700;letter-spacing:-.02em}
+h2{font-size:13px;font-weight:600;color:var(--ink2);margin:28px 4px 8px}
+.top{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.iconbtn{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--ink2)}
+.iconbtn svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.back{display:flex;align-items:center;gap:2px;color:var(--acc);height:44px;margin-left:-8px;padding-right:12px;font-size:17px}
+.back svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lead{font-size:26px;line-height:1.2;font-weight:650;letter-spacing:-.015em;margin:18px 0 6px}
+.muted{color:var(--ink2)}
+.small{font-size:14px}
+/* boutons d'action */
+.cta{display:block;width:100%;border-radius:20px;padding:18px 20px;margin-top:14px}
+.cta b{display:block;font-size:19px;font-weight:650}
+.cta span{display:block;font-size:14px;margin-top:2px;opacity:.82}
+.cta.main{background:var(--acc);color:var(--acc-ink)}
+.cta.soft{background:var(--acc-soft);color:var(--acc)}
+.cta.soft span{opacity:.9}
+/* listes groupées */
+.group{background:var(--surface);border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;min-height:52px}
+.row+.row{border-top:1px solid var(--line)}
+.row .t{flex:1;min-width:0}
+.row .t b{font-weight:550;display:block}
+.row .t span{display:block;font-size:13px;color:var(--ink2);margin-top:1px}
+.row .end{color:var(--ink2);font-size:15px;white-space:nowrap}
+.row .chev{width:16px;height:16px;stroke:var(--ink2);fill:none;stroke-width:2;opacity:.6;flex:none}
+.bar{height:4px;border-radius:2px;background:var(--line);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:2px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--ko-soft);color:var(--ko)}
+.note{background:var(--acc-soft);color:var(--ink);padding:12px 14px;border-radius:14px;font-size:14px;margin:14px 0}
+/* session carte / qcm */
+.sess{display:flex;flex-direction:column;height:100%;max-width:600px;margin:0 auto;padding:0 20px;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+.sess .head{display:flex;align-items:center;gap:12px;height:52px;flex:none}
+.sess .head .track{flex:1;height:4px;background:var(--line);border-radius:2px;overflow:hidden}
+.sess .head .track i{display:block;height:100%;background:var(--acc);transition:width .25s}
+.sess .head .count{font-size:14px;color:var(--ink2);font-variant-numeric:tabular-nums;min-width:48px;text-align:right}
+.sess .body{flex:1;overflow-y:auto;padding:10px 0 16px}
+.sess .foot{flex:none}
+.chap{font-size:13px;color:var(--ink2);margin-bottom:10px}
+.q{font-size:24px;line-height:1.28;font-weight:650;letter-spacing:-.012em}
+.q.cas{font-size:20px;font-weight:600}
+.ans{margin-top:22px;padding-left:16px;border-left:3px solid var(--acc);font:21px/1.5 var(--serif)}
+.ans.long{font-size:19px}
+.btn{display:block;width:100%;text-align:center;border-radius:16px;padding:16px;font-weight:600;font-size:17px}
+.btn.main{background:var(--acc);color:var(--acc-ink)}
+.btn.main[disabled]{opacity:.35}
+.btn.soft{background:var(--acc-soft);color:var(--acc)}
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.grades button{text-align:center;border-radius:14px;padding:12px 4px;background:var(--surface);font-weight:600;font-size:15px}
+.grades button span{display:block;font-size:12px;font-weight:400;color:var(--ink2);margin-top:2px}
+.grades button.g0{color:var(--ko)}
+.grades button.g3{color:var(--ok)}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--surface);border:2px solid transparent;font-size:17px;line-height:1.35}
+.opt .mk{flex:none;width:22px;height:22px;margin-top:1px;border:2px solid var(--ink2);display:grid;place-items:center;opacity:.7}
+.opt .mk.r{border-radius:50%}.opt .mk.c{border-radius:6px}
+.opt[aria-pressed=true]{border-color:var(--acc)}
+.opt[aria-pressed=true] .mk{background:var(--acc);border-color:var(--acc);opacity:1}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.ko{border-color:var(--ko);background:var(--ko-soft)}
+.opt.miss{border-color:var(--ok);border-style:dashed}
+.multi{font-size:13px;color:var(--ink2);margin-top:8px}
+.expl{margin-top:18px;font:18px/1.5 var(--serif)}
+.verdict{font-weight:700;font-size:17px;margin-top:20px}
+.verdict.ok{color:var(--ok)}.verdict.ko{color:var(--ko)}
+.timer{font-variant-numeric:tabular-nums;font-size:14px;color:var(--ink2)}
+.score{font-size:64px;font-weight:700;letter-spacing:-.03em;line-height:1}
+/* flux passif */
+.flux{position:relative;height:100%}
+.chips{position:absolute;left:0;right:0;top:0;z-index:3;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;display:flex;gap:8px;overflow-x:auto;background:linear-gradient(var(--bg) 70%,transparent);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 14px;border-radius:99px;background:var(--surface);font-size:14px;font-weight:550;color:var(--ink2)}
+.chip[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+.feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;-webkit-overflow-scrolling:touch}
+.item{height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:center;padding:70px 28px 24px;max-width:600px;margin:0 auto;position:relative}
+.item .chap{font-size:14px}
+.item .q{font-size:27px}
+.item .tap{margin-top:26px;font-size:15px;color:var(--ink2)}
+.item .ans{opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s;font-size:22px}
+.item.open .ans{opacity:1;transform:none}
+.item.open .tap{display:none}
+.item .acts{position:absolute;right:20px;bottom:24px;display:flex;gap:6px}
+.item .acts button{display:flex;align-items:center;gap:6px;padding:10px 14px;border-radius:99px;background:var(--surface);font-size:14px;font-weight:550;color:var(--ink2)}
+.item .acts button[aria-pressed=true]{background:var(--acc-soft);color:var(--acc)}
+.item .acts svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fiche .qa{padding:16px 0;border-top:1px solid var(--line)}
+.fiche .qa:first-child{border-top:0}
+.fiche .qa b{display:block;font-weight:650;font-size:17px}
+.fiche .qa div{font:17px/1.55 var(--serif);margin-top:6px}
+.search{width:100%;padding:12px 16px;border-radius:14px;border:0;background:var(--surface);font-size:17px;margin-top:10px}
+.search:focus{outline:2px solid var(--acc)}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:24px;z-index:20}
+.dlg .box{background:var(--surface);border-radius:20px;padding:22px;max-width:360px;width:100%}
+.dlg .box p{margin:0 0 18px}
+.dlg .two{display:flex;gap:10px}.dlg .two .btn{flex:1}
+textarea{width:100%;min-height:90px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:10px;font-size:13px}
+input[type=date]{background:var(--bg);border:0;border-radius:10px;padding:8px 10px;font-size:16px}
+.seg{display:flex;gap:6px}
+.seg button{padding:7px 12px;border-radius:10px;background:var(--bg);font-size:15px}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+.tbl .row b{font-weight:550}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media (min-width:700px){.page{padding-top:32px}}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="main"></div>
+  <nav id="tabs" aria-label="Navigation">
+    <button data-t="home" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Accueil</button>
+    <button data-t="flux"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10 8h4M10 12h4"/></svg>Flux</button>
+    <button data-t="rev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/></svg>Réviser</button>
+    <button data-t="cours"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></svg>Cours</button>
+  </nav>
+</div>
+<script>
+// c(chapitre, question, réponse, piège?)
+const CARDS = [];
+const c = (ch, q, a, p) => CARDS.push({ch, q, a, p: p ? 1 : 0});
+
+/* ---------- CHAP 1 ---------- */
+c(1,"Qu'est-ce que le droit objectif (ou droit positif) ?","L'ensemble des règles de conduite obligatoires, appliquées par l'État, qui s'imposent aux membres d'une société et organisent leurs rapports. Elles sont sanctionnées par l'autorité publique.");
+c(1,"Qu'est-ce qu'un droit subjectif ?","Une prérogative individuelle : une faculté ou une activité que le droit objectif permet à chaque sujet de droit. Il en existe deux catégories : patrimoniaux et extrapatrimoniaux.");
+c(1,"Droit objectif ou droit subjectif : « les Français majeurs ont le droit de vote » ?","Droit objectif (la règle). Il devient un droit subjectif pour la personne qui atteint la majorité.");
+c(1,"L'article 544 du Code civil (propriété) est une règle objective ou un droit subjectif ?","Une règle objective, qui établit le droit subjectif de propriété.");
+c(1,"Droit positif = ?","Droit objectif : l'ensemble des règles applicables dans un État.",1);
+c(1,"Quel est le premier objectif du droit ?","La sécurité des personnes et des biens : stabilité de la situation juridique et moyens de se protéger.");
+c(1,"Citez les fonctions du droit.","Régir le fonctionnement de la société, civiliser les relations sociales, organiser la vie en société au nom de valeurs, traduire les valeurs collectives.");
+c(1,"Exemple de droit qui protège l'individu contre lui-même ?","Le Code civil interdit de vendre le corps humain, ses éléments ou ses produits.");
+c(1,"Exemple de droit qui protège le faible contre le fort ?","La trêve hivernale des expulsions locatives.");
+c(1,"Exemple de droit qui protège contre les abus des institutions ?","Code pénal : nul ne peut être puni pour un crime ou un délit non prévu par la loi.");
+c(1,"Combien y a-t-il de caractères de la règle de droit, et lesquels ?","Trois : générale et impersonnelle ; obligatoire et coercitive ; permanente.",1);
+c(1,"Que veut dire « générale et impersonnelle » ?","Rédigée en termes abstraits (employeur, salarié, mineur) ; elle s'applique à toute personne dans la même situation. Cela garantit l'égalité de traitement.");
+c(1,"Que veut dire « obligatoire et coercitive » ?","La règle s'impose et est assortie d'une sanction prononcée par l'autorité judiciaire : peine, exécution forcée, dommages et intérêts, nullité.");
+c(1,"Règle impérative : définition + exemple.","À respecter en toute circonstance. Ex. : payer ses impôts.");
+c(1,"Règle supplétive : définition + exemple.","S'applique sauf volonté contraire des intéressés. Ex. : communauté réduite aux acquêts, sauf choix différent des époux.");
+c(1,"Règle dispositive : définition + exemple.","Ne s'applique que si les personnes le veulent. Ex. : séparation de biens par contrat de mariage.");
+c(1,"Trois formes de sanction ?","Punition (sanctionner et dissuader), réparation, exécution forcée (contrat).");
+c(1,"Peut-on se faire justice soi-même ?","Non. La sanction passe uniquement par une action en justice.");
+c(1,"Pourquoi la règle de droit est-elle permanente ?","Sécurité juridique : prévoir les conséquences de ses actes. Mais le droit évolue (vote des femmes 1944, mariage pour tous 2013).");
+c(1,"Droit vs morale : la différence essentielle ?","La morale est personnelle et subjective, sans sanction de l'autorité publique (seulement informelle : remords, désapprobation). Le droit est général, objectif et sanctionné.");
+c(1,"Qu'est-ce que l'éthique ?","Proche de la morale : principes de conduite dans le contexte d'une profession. Proche de la déontologie (règles et devoirs d'une profession).");
+c(1,"Définition du droit public et son objectif.","Rapports entre personnes publiques (État, collectivités, Sécurité sociale) et personnes privées, fonctionnement interne des personnes publiques, relations entre États. Objectif : l'intérêt général.");
+c(1,"Définition du droit privé et son objectif.","Relations des personnes privées entre elles (individus, entreprises). Objectif : concilier les intérêts. Plus de liberté (liberté contractuelle dans le cadre de règles impératives).");
+c(1,"Branches du droit public ?","Constitutionnel (Parlement, Gouvernement), administratif (services publics, fonction publique), fiscal (impôts et taxes).");
+c(1,"Branches du droit privé ?","Civil, commercial, des sociétés, social (travail), de la consommation, comptable.");
+c(1,"Droit civil : objet ?","Les personnes physiques, l'acquisition et la perte de droits et d'obligations : contrats, mariage, litiges entre personnes privées.");
+c(1,"Droit commercial : objet ?","L'activité des entreprises industrielles et commerciales.");
+c(1,"Droit des sociétés : objet ?","Création et fonctionnement des sociétés civiles ou commerciales.");
+c(1,"Droit social : objet ?","Rapports individuels et collectifs de travail entre employeurs et salariés.");
+c(1,"Droit de la consommation : objet ?","Rapports entre professionnels et consommateurs particuliers.");
+c(1,"Quelles branches sont à la frontière du public et du privé ?","Le droit pénal (l'État punit, mais il encadre aussi les relations entre personnes privées) et le droit de l'environnement.");
+c(1,"Branche : harcèlement moral par un employeur ?","Droit social (travail), avec aussi une dimension pénale.");
+c(1,"Branche : contestation d'un impôt sur le revenu ? Motion de censure ?","Impôt : fiscal. Motion de censure : constitutionnel.");
+c(1,"Branche : un fonctionnaire attaque sa mairie ? Recteur nommé par décret ?","Droit administratif (les deux).");
+c(1,"Branche : tutelle, succession, litige veuve/enfants ?","Droit civil.");
+c(1,"Branche : trois associés créent une SARL ? Quatre médecins créent une SCP ?","Droit des sociétés.");
+c(1,"Branche : principe de prudence du comptable ?","Droit comptable.");
+c(1,"Branche : clause abusive sur un droit de rétractation ?","Droit de la consommation.");
+c(1,"Entre époux, la fidélité est-elle une règle juridique ?","Oui (devoir de fidélité, art. 212 C. civ.). Dans un couple non marié, c'est une règle morale, sans sanction.");
+
+/* ---------- CHAP 2 ---------- */
+c(2,"Hiérarchie des normes, de la plus haute à la plus basse ?","Constitution et bloc de constitutionnalité > traités et droit de l'UE (art. 55 Const.) > lois > règlements.");
+c(2,"Qu'est-ce qu'une directive européenne ?","Obligatoire dans ses objectifs ; les États choisissent les moyens. Elle doit être transposée en droit national.");
+c(2,"Qu'est-ce qu'un règlement européen ?","Portée générale, obligatoire dans ses objectifs ET ses moyens, directement applicable sans transposition ; il prime sur la loi nationale.");
+c(2,"Une directive non transposée est-elle un règlement ?","Non. Ne pas confondre.",1);
+c(2,"Constitution au sens formel / matériel ?","Formel : normes énoncées sous forme constitutionnelle. Matériel : compétences et rapports des pouvoirs publics + libertés individuelles.");
+c(2,"Qu'est-ce que le bloc de constitutionnalité ?","La Constitution et les textes auxquels elle renvoie, dont la Déclaration de 1789 (ex. droit de propriété).");
+c(2,"Les 6 étapes de la procédure législative ?","Initiative, discussion, vote, contrôle de constitutionnalité (éventuel), promulgation, publication.");
+c(2,"Qui a l'initiative d'une loi ordinaire ?","Le gouvernement (projets de loi) et les parlementaires (propositions de loi). L'initiative est concurrente.");
+c(2,"Qui a l'initiative d'une loi référendaire ?","Le chef de l'État, sur proposition du Premier ministre ou des présidents des chambres.");
+c(2,"Qu'est-ce que la navette parlementaire ?","Le va-et-vient du texte entre les deux chambres jusqu'à un vote en termes identiques.");
+c(2,"Comment arrêter la navette ?","Procédure accélérée, puis commission mixte paritaire (CMP). Si désaccord persistant, l'Assemblée nationale a le dernier mot.");
+c(2,"Qu'est-ce que la promulgation ?","Le Président constate, en signant, que la loi a été adoptée en termes identiques par les deux chambres. Elle ne rend pas la loi applicable.");
+c(2,"Qu'est-ce que la publication de la loi ?","Au Journal officiel : elle porte la loi à la connaissance de tous et la rend applicable et opposable (art. 1 C. civ. : date prévue, sinon lendemain de la publication).");
+c(2,"Une loi promulguée mais non publiée est-elle applicable ?","Non, inapplicable.",1);
+c(2,"DS 2019 : « la loi a force obligatoire à compter de… » ?","Sa promulgation (réponse du corrigé). L'opposabilité concrète aux citoyens dépend de la publication.",1);
+c(2,"Qui contrôle la constitutionnalité des lois ?","Exclusivement le Conseil constitutionnel : avant promulgation, ou après via la QPC.");
+c(2,"Qu'est-ce que la QPC (art. 61-1) ?","Question prioritaire de constitutionnalité, soulevée en cours de procès. Le juge la transmet à la Cour de cassation ou au Conseil d'État, qui saisit le Conseil si la question est sérieuse. Loi inconstitutionnelle = abrogée.");
+c(2,"Qu'est-ce que le contrôle de conventionnalité ?","Un traité l'emporte sur une loi, même postérieure (art. 55). Il est exercé par tout juge.");
+c(2,"Arrêt Cass. soc., 24 avril 2001 : faits ?","Un éducateur d'internat réclame des heures supplémentaires (gardes de nuit). L'art. 29 de la loi du 19 janvier 2000 remettait en cause une jurisprudence favorable au salarié.");
+c(2,"Arrêt Cass. soc., 24 avril 2001 : normes en conflit ?","Art. 29 de la loi du 19 janv. 2000 (loi nationale) contre art. 6 §1 CEDH (procès équitable).");
+c(2,"Arrêt Cass. soc., 24 avril 2001 : solution ?","La CEDH prime. Le législateur ne peut, sauf impérieux motifs d'intérêt général, intervenir dans un litige en cours pour en influer l'issue. Pourvoi rejeté : c'est un contrôle de conventionnalité.");
+c(2,"Un règlement UE contredit le Code du travail : lequel s'applique ?","Le règlement (il prime sur la loi nationale).");
+c(2,"Un citoyen estime qu'une loi porte atteinte à son droit de propriété : quel mécanisme ?","La QPC, soulevée en cours de procès.");
+
+/* ---------- CHAP 3 ---------- */
+c(3,"Les deux ordres de juridiction ?","Administratif et judiciaire (civil + pénal). Premier réflexe : déterminer l'ordre.");
+c(3,"Que juge l'ordre administratif ?","Les litiges avec l'administration (État, collectivités, établissements publics).");
+c(3,"Hiérarchie administrative ?","Tribunal administratif (1re instance) > cour administrative d'appel > Conseil d'État (juge de cassation).");
+c(3,"Rôle du Conseil d'État ?","Juge de cassation (ne rejuge pas les faits), parfois premier et dernier ressort ; fonction consultative : avis sur les projets de loi et de règlements.");
+c(3,"Combien y a-t-il de Cours de cassation ?","Une seule (Paris). Elle juge le droit et assure une interprétation uniforme.",1);
+c(3,"Rôle du Tribunal des conflits ?","Arbitrer les conflits de compétence entre l'ordre administratif et l'ordre judiciaire.");
+c(3,"Tribunal judiciaire : compétence ?","Droit commun, collégial (3 magistrats) ou juge unique. Exclusif : famille (divorce, filiation), successions, certains baux commerciaux, propriété intellectuelle, procédures collectives des non-commerçants. Avocat obligatoire en principe.");
+c(3,"Tribunal de proximité : compétence ?","Litiges civils de la vie quotidienne jusqu'à 10 000 € (petites créances), juge unique ; bornage, plantations, élagage, servitudes. Il accueille le JCP.");
+c(3,"Que traite le JCP (juge des contentieux de la protection) ?","Tutelle et curatelle, baux d'habitation, crédit à la consommation, surendettement.");
+c(3,"Tribunal de commerce : compétence et juges ?","Litiges entre commerçants et sociétés commerciales, actes de commerce. Juges consulaires : non professionnels, élus par leurs pairs, bénévoles.");
+c(3,"Acte mixte : quelle juridiction ?","Si le non-commerçant demande : il choisit (civil ou commerce). Si le commerçant demande : juridiction civile obligatoire.",1);
+c(3,"Conseil de prud'hommes : compétence et composition ?","Litiges individuels entre salarié (ou apprenti) et employeur. Paritaire : conseillers non professionnels, salariés et employeurs à parts égales.");
+c(3,"Tribunal de police : compétence ?","Les contraventions (5 classes).");
+c(3,"Tribunal correctionnel : compétence ?","Les délits des majeurs (vol, escroquerie, abus de confiance, violences). Peines : prison, TIG, amendes, peines complémentaires.");
+c(3,"Cour criminelle départementale ?","Certains crimes de majeurs punis de 15 ou 20 ans de réclusion ; 5 magistrats professionnels ; appel devant une cour d'assises.");
+c(3,"Cour d'assises : composition et compétence ?","Crimes les plus graves (15 ans à perpétuité : meurtre, assassinat…). Président + 2 assesseurs + jury de 6 citoyens tirés au sort. Appel devant une autre cour d'assises.");
+c(3,"Les 2 étapes pour trouver le tribunal compétent ?","Compétence matérielle (nature du litige), puis compétence territoriale.");
+c(3,"Règle générale de compétence territoriale ?","Le lieu où demeure le défendeur (personne morale : son siège social).");
+c(3,"Options de compétence territoriale ?","Contrat : lieu d'exécution de la prestation. Vente : livraison. Responsabilité civile : fait dommageable ou dommage. Immobilier : lieu de l'immeuble. Prud'hommes : lieu du travail (R1412-1). Tribunal administratif : ressort de l'autorité.");
+c(3,"Clause attributive de compétence : principe et exception ?","Interdite en principe (réputée non écrite). Exception si : territoriale seulement, très apparente, entre personnes toutes commerçantes.");
+c(3,"Jugement ou arrêt ?","Jugement : décision de 1re instance. Arrêt : décision de cour (appel, cassation, assises). « Décision de justice » : terme général.",1);
+c(3,"Que fait la cour d'appel ?","Réexamine les faits et le droit ; confirme ou infirme. C'est le double degré de juridiction.");
+c(3,"Premier et dernier ressort : conséquence ?","Pas d'appel possible. Seul le pourvoi en cassation reste ouvert.");
+c(3,"La Cour de cassation est-elle un troisième degré ?","Non. Elle juge le droit, pas les faits.",1);
+c(3,"Issues d'un pourvoi en cassation ?","Rejet (décision définitive) ; cassation avec renvoi (rejugé devant une autre juridiction) ; cassation sans renvoi.");
+c(3,"Juridiction d'exception ?","Compétence limitée aux matières qui lui sont attribuées (par opposition au droit commun). Ex. : commerce, prud'hommes.");
+c(3,"Cour EDH : siège, rattachement, rôle ?","Strasbourg, Conseil de l'Europe (pas l'UE). Veille au respect de la CEDH. Pas une juridiction d'appel, elle n'annule pas une décision nationale. Saisine après épuisement des recours internes.");
+c(3,"CJUE : siège, rôle ?","Luxembourg, UE. Interprétation et application uniformes du droit de l'UE. Cour de justice + Tribunal de l'UE.");
+c(3,"Question préjudicielle ?","Le juge national interroge la CJUE sur le sens ou la validité d'une règle de l'UE, puis applique la réponse.");
+c(3,"Recours devant la CJUE ?","Manquement (État qui viole le droit UE), annulation, carence, responsabilité.");
+c(3,"Siège ou parquet : qui juge ?","Le siège juge (assis, indépendant, inamovible). Le parquet (ministère public) ne juge pas : il représente la société, exerce l'action publique, requiert, debout à l'audience.");
+c(3,"Qui dirige le parquet ?","Procureur de la République (TJ), procureur général (cour d'appel), sous l'autorité du garde des Sceaux, qui ne peut pas donner d'instruction dans une affaire individuelle.");
+c(3,"Méthode pour le cas « quel tribunal ? »","Ordre, puis matière, puis territoire (défendeur, sauf option).");
+c(3,"Litige entre deux sociétés commerciales, siège du défendeur à Bordeaux : tribunal ?","Tribunal de commerce de Bordeaux (option possible : lieu du dommage).");
+c(3,"Salariée habitant Nîmes, travaillant à Montpellier, employeur à Orléans : tribunal ?","Prud'hommes de Montpellier (lieu du travail).");
+c(3,"Litige civil entre deux particuliers, voiture 3 900 € ?","Tribunal judiciaire du domicile du défendeur (en pratique tribunal de proximité, moins de 10 000 €) ; avocat non obligatoire sous 10 000 € là où la loi le permet.");
+c(3,"Recours contre la décision d'un maire : quel tribunal ?","Tribunal administratif du ressort de l'autorité.");
+/* ---------- CHAP 4 ---------- */
+c(4,"Demandeur / défendeur ?","Demandeur : celui qui prend l'initiative de l'action. Défendeur : celui qui est visé.");
+c(4,"Qu'est-ce qu'une assignation ?","Acte rédigé par un avocat et délivré par un commissaire de justice : il informe des griefs, des demandes, des arguments de fait et de droit, et invite à comparaître.");
+c(4,"Qu'est-ce que l'action en justice ?","Le droit d'être entendu par le juge sur ses prétentions pour qu'il les dise bien ou mal fondées. L'adversaire a le droit de les discuter.");
+c(4,"Conditions de recevabilité de l'action ?","Intérêt, qualité, capacité, respect des délais, et aucune fin de non-recevoir (prescription, forclusion, chose jugée).");
+c(4,"Chose jugée : trois identités ?","Identité de parties, d'objet et de cause.");
+c(4,"Qui agit pour un mineur non émancipé ?","Ses parents (représentants légaux) ou son tuteur.");
+c(4,"Qui agit pour un majeur sous tutelle ? Sous curatelle ?","Tutelle : le tuteur. Curatelle : la personne garde sa capacité mais est assistée du curateur pour certains actes.");
+c(4,"Sanction du défaut de capacité ou de pouvoir ?","La nullité de l'acte de procédure.");
+c(4,"Qui représente une association en justice ?","Son représentant légal (souvent le président), dans le cadre de son objet social. Un président sans pouvoir particulier a besoin d'un mandat spécial.");
+c(4,"Représentant légal : SARL, SNC, société civile ?","Le gérant.");
+c(4,"Représentant légal : SA, SA à directoire, SAS ?","SA : directeur général ou PDG. SA à directoire : président du directoire. SAS : président.");
+c(4,"Intérêt à agir : conditions ?","Avantage personnel, légitime (situation protégée par le droit), direct et personnel. On n'agit pas à la place d'autrui ni dans le seul intérêt général.");
+c(4,"Qualité pour agir ?","Le titre juridique donné par la loi quand elle restreint le cercle des personnes. Ex. : divorce réservé aux époux.");
+c(4,"Peut-on avoir l'intérêt sans la qualité ?","Oui. Les deux conditions sont distinctes.",1);
+c(4,"Que dit l'article 31 du CPC ?","L'action est ouverte à tous ceux qui ont un intérêt légitime au succès ou au rejet d'une prétention, sauf si la loi réserve le droit d'agir à certaines personnes.");
+c(4,"Prescription : définition ?","L'inaction pendant le délai éteint le droit ou rend l'action irrecevable. Elle est interruptible et suspendable.");
+c(4,"Délai de prescription de droit commun ?","5 ans, à compter du jour où le titulaire a connu ou aurait dû connaître les faits (art. 2224 C. civ.).");
+c(4,"Prescription : actions réelles immobilières ?","30 ans. Le droit de propriété lui-même est imprescriptible (art. 2227) : l'action en revendication ne se prescrit pas. L'usucapion (30 ans, art. 2272) fait acquérir la propriété au possesseur.");
+c(4,"Forclusion : définition ?","Délai légal strict pour agir. Passé ce délai, l'action est perdue. En principe, ni interruption ni suspension.");
+c(4,"Prescription ou forclusion : qui peut être interrompue ?","La prescription. La forclusion non, en principe.",1);
+c(4,"Délai d'appel ? Délai de pourvoi en cassation ?","Appel : 1 mois (art. 538 CPC). Pourvoi : 2 mois (art. 612 CPC). Ce sont des délais de forclusion.");
+c(4,"Quand l'avocat est-il obligatoire ?","Tribunal judiciaire en principe ; tribunal de commerce si la demande dépasse 10 000 € ; matières exclusives du TJ quel que soit le montant (contrefaçon, certains baux commerciaux).");
+c(4,"Quand l'avocat n'est-il pas obligatoire ?","Demande jusqu'à 10 000 € là où la loi permet de se défendre seul ; certaines matières du JCP.");
+c(4,"Procédure civile : accusatoire ou inquisitoire ?","Accusatoire : les parties mènent le procès et prouvent, le juge arbitre.");
+c(4,"Procédure pénale : accusatoire ou inquisitoire ?","Mixte : inquisitoire à l'enquête et à l'instruction, plutôt accusatoire à l'audience.");
+c(4,"Travaux 2017, malfaçons découvertes en 2024 : action recevable ?","Oui. 5 ans à compter de la découverte (art. 2224) → 2029. Garantie décennale : 10 ans dès la réception (art. 1792). Délai butoir : 20 ans (art. 2232).");
+c(4,"Facture impayée entre commerçants datée de mars 2018, action en mars 2024 ?","Prescrite : 5 ans (art. L110-4 C. com.), expirée en mars 2023.");
+c(4,"Jugement notifié le 15 février, appel le 20 avril ?","Forclos : l'appel se fait dans le mois (art. 538 CPC).");
+c(4,"Assignation annulée pour vice de forme, puis nouvelle action avant 5 ans ?","Recevable : l'interruption de la prescription est maintenue malgré l'annulation (art. 2241 C. civ.).");
+c(4,"Un tiers peut-il agir sur le fondement d'un contrat qu'il n'a pas signé ?","Non. Effet relatif des contrats (art. 1199 C. civ.).");
+
+/* ---------- CHAP 5 ---------- */
+c(5,"Pourquoi les MARD ?","Le procès est long, coûteux et source de tensions. Les MARD complètent la justice étatique, ils ne la concurrencent pas.");
+c(5,"Les deux familles de MARD ?","Règlement amiable (les parties trouvent elles-mêmes l'accord) et arbitrage (un arbitre privé tranche).");
+c(5,"Rôle du tiers dans le règlement amiable ?","Il aide et peut proposer, mais ne se substitue pas au juge. Les parties restent libres d'accepter ou de refuser.");
+c(5,"Trois manières de recourir à un MARD ?","Imposé par la loi, proposé par le juge (qui peut inviter ou enjoindre de rencontrer un conciliateur ou médiateur), ou initié par les parties.");
+c(5,"Les échanges en conciliation ou médiation sont-ils confidentiels ?","Oui. En principe ils ne peuvent pas être utilisés ensuite devant le juge (sauf exceptions légales).");
+c(5,"Qui est le conciliateur de justice ?","Auxiliaire de justice bénévole, assermenté, nommé par le premier président de la cour d'appel. Impartial, compétent, diligent, confidentiel.");
+c(5,"Le conciliateur peut-il proposer une solution ?","Oui, il a un rôle actif. C'est la différence principale avec le médiateur.",1);
+c(5,"La conciliation est-elle payante ?","Non, gratuite. Avocat non obligatoire.");
+c(5,"Domaine de la conciliation ?","Droits dont les parties ont la libre disposition : bailleur/locataire, consommation, copropriété, voisinage, droit rural. Exclus : état des personnes ; règles particulières en matière familiale.");
+c(5,"Depuis le 1er sept. 2025, que peut ordonner le juge ?","Une réunion d'information sur les MARD. Absence sans motif légitime : amende civile jusqu'à 10 000 € (art. 1533-3 CPC).");
+c(5,"Quand la tentative de conciliation est-elle obligatoire avant le juge ?","Demandes en paiement jusqu'à 5 000 € (sauf exceptions), certains conflits de voisinage, bornage, certaines servitudes, plantations. À défaut : irrecevabilité.");
+c(5,"Le conciliateur ne convoque pas dans les 3 mois : que faire ?","Saisir directement le juge.");
+c(5,"Conciliation aux prud'hommes : organe ?","Le bureau de conciliation et d'orientation (BCO), puis le bureau de jugement en cas d'échec.");
+c(5,"Issues d'une conciliation ?","Constat d'accord (homologation possible : force exécutoire), constat d'échec, ou constat de carence si une partie est absente.");
+c(5,"Qui est le médiateur ?","Tiers neutre et impartial (personne physique ou morale) qui rétablit le dialogue. Il ne propose pas nécessairement de solution.");
+c(5,"La médiation est-elle payante ?","En général oui. Gratuite pour le consommateur en médiation de la consommation.");
+c(5,"Le juge peut-il imposer une médiation ?","Il peut inviter ou enjoindre de rencontrer un médiateur (réunion d'information, amende civile en cas d'absence sans motif), mais la médiation elle-même suppose l'accord des parties.",1);
+c(5,"Trois types de médiation ?","Civile et commerciale (dont familiale), de la consommation, publique (Défenseur des droits).");
+c(5,"Durée d'une médiation judiciaire ?","3 mois maximum, renouvelable une fois pour la même période.");
+c(5,"Le médiateur dessaisit-il le juge ?","Non. L'intervention du médiateur n'entraîne pas le dessaisissement du juge.");
+c(5,"Valeur de l'accord issu d'une médiation ?","Valeur contractuelle (exécution de bonne foi). Avec concessions réciproques, c'est une transaction. Homologation : force exécutoire.");
+c(5,"Clause de règlement amiable : conditions de validité ?","Claire et précise (désignation du tiers, mission, caractère obligatoire), et acceptée. Dans un document distinct ou des CGV : opposable seulement si connue et acceptée.");
+c(5,"Saisine directe du juge malgré une clause de médiation : sanction ?","Irrecevabilité temporaire : elle cesse dès que la tentative est engagée, même sans accord.");
+c(5,"Clause de médiation préalable dans un contrat de consommation ?","Peut être abusive, donc inopposable : le consommateur saisit directement le juge.");
+c(5,"Qu'est-ce que la transaction ?","Contrat par lequel les parties terminent ou préviennent une contestation grâce à des concessions réciproques.");
+c(5,"Conditions de validité de la transaction ?","Droits disponibles, écrit mentionnant l'objet et les concessions, conditions de validité de tout contrat.");
+c(5,"Effets de la transaction ?","Force obligatoire ; elle met fin au litige et empêche une nouvelle action (mêmes parties, même objet). Homologation : force exécutoire.");
+c(5,"Arbitrage : définition ?","Les parties confient le litige à un ou plusieurs arbitres privés qui tranchent. Mode juridictionnel privé, pas un mode amiable.",1);
+c(5,"Clause compromissoire ou compromis d'arbitrage : quand ?","Clause compromissoire : AVANT le litige, dans un contrat. Compromis : APRÈS la naissance du litige, il définit précisément son objet.");
+c(5,"Convention d'arbitrage : forme ?","Écrite, à peine de nullité.");
+c(5,"Où la clause compromissoire est-elle interdite ?","Pour les non-professionnels (consommateurs) et dans les contrats de travail.");
+c(5,"Composition du tribunal arbitral ?","Un ou plusieurs arbitres, en principe en nombre impair, décision à la majorité. Récusation possible, obligation de révéler toute circonstance douteuse.");
+c(5,"Un litige couvert par une convention d'arbitrage est porté devant le juge : réaction ?","Le juge se déclare incompétent (sauf tribunal arbitral non saisi et convention manifestement nulle ou inapplicable).");
+c(5,"Sentence arbitrale : valeur ?","Autorité de la chose jugée, mais pas de force exécutoire par elle-même : il faut l'exequatur du juge. Pas d'appel sauf convention ; recours en annulation possible.");
+c(5,"Amiable composition ?","L'arbitre statue en équité et non en droit.");
+c(5,"Arbitrage ad hoc ou institutionnel ?","Ad hoc : organisé par les parties elles-mêmes. Institutionnel : confié à une institution.");
+c(5,"Avantages de l'arbitrage ? Limites ?","Rapidité, flexibilité, technicité, discrétion, litiges internationaux. Limites : coût, indépendance à garantir, pas d'appel.");
+c(5,"TD : voisins en conflit d'élagage ?","Conciliation (tentative préalable obligatoire pour les plantations).");
+c(5,"TD : séparation, droit de visite ?","Médiation familiale (lien à préserver).");
+c(5,"TD : téléviseur défectueux, consommateur contre vendeur ?","Médiation de la consommation (gratuite pour le consommateur).");
+c(5,"TD : salarié licencié ?","Conciliation devant le conseil de prud'hommes (BCO).");
+c(5,"TD : partenariat entre professionnels, international, litiges à venir ?","Clause compromissoire (arbitrage).");
+
+/* ---------- CHAP 6 ---------- */
+c(6,"Les trois questions de la preuve ?","Qui prouve (charge), quoi (objet), comment (modes de preuve).");
+c(6,"Article 1353 C. civ. : règle ?","Celui qui réclame l'exécution d'une obligation doit la prouver. Celui qui se prétend libéré doit justifier le paiement ou le fait extinctif.");
+c(6,"Sur qui pèse la charge de la preuve en premier ?","Sur le demandeur. Le défendeur ne prouve qu'une fois qu'il avance des éléments contraires.");
+c(6,"Qu'est-ce qu'une présomption légale ?","La conséquence que la loi tire d'un fait connu pour en déduire un fait inconnu. Elle déplace la charge de la preuve sur l'adversaire.");
+c(6,"Présomption simple ?","Renversable par la preuve contraire.");
+c(6,"Présomption mixte ?","Renversable seulement par certains moyens prévus par la loi.");
+c(6,"Présomption irréfragable ?","Aucune preuve contraire (sauf aveu judiciaire ou serment).");
+c(6,"Présomption de paternité (art. 312) : de quel type ?","Simple (irréfragable jusqu'en 1972). Enfant conçu pendant le mariage : père = le mari.");
+c(6,"Présomption légale, judiciaire, de fait : différence ?","Légale : posée par la loi. Judiciaire : tirée par le juge (graves, précises, concordantes). De fait : on tire d'un fait connu un fait inconnu.",1);
+c(6,"La loi doit-elle être prouvée ?","Non, le juge la connaît. On prouve les faits ou l'existence de l'acte juridique.");
+c(6,"Fait juridique : définition ?","Événement volontaire ou involontaire qui produit des effets juridiques non recherchés. Ex. : accident, décès, vol, inondation.");
+c(6,"Acte juridique : définition ?","Manifestation de volonté destinée à produire des effets voulus. Ex. : vente, location, prêt, testament.");
+c(6,"Comment prouve-t-on un acte juridique ? Un fait juridique ?","Acte : preuve préconstituée (écrit établi à l'avance). Fait : preuve libre, après coup (témoignage, constat, photo).");
+c(6,"Acte ou fait : un testament ? Un incendie causé par un voisin ?","Testament : acte (unilatéral). Incendie : fait juridique illicite.");
+c(6,"Acte ou fait : une tempête ? Une grève ? Une location ?","Tempête : fait. Grève : fait. Location : acte.");
+c(6,"Les 4 preuves parfaites ?","Écrit parfait (acte authentique + acte sous signature privée), aveu judiciaire, serment décisoire, présomptions irréfragables. Elles s'imposent au juge.");
+c(6,"Preuves imparfaites ?","Autres écrits (lettres, factures, SMS, courriels), témoignages, présomptions judiciaires, aveu extrajudiciaire. Le juge apprécie souverainement.");
+c(6,"Acte authentique : définition et force ?","Écrit rédigé avec solennités par un officier public compétent (notaire, commissaire de justice, greffier). Il fait foi jusqu'à inscription de faux.");
+c(6,"Acte sous signature privée : force ?","Écrit signé des parties, sans officier public. Il fait foi jusqu'à preuve du contraire.");
+c(6,"Conditions de forme de l'acte sous signature privée ?","Signature des parties ; double exemplaire pour les contrats synallagmatiques ; mention en lettres ET en chiffres pour une promesse de somme (acte unilatéral).");
+c(6,"Double exemplaire : pour quels actes ? Sanction ?","Contrats synallagmatiques (vente, bail). Sans lui, l'acte est nul comme mode de preuve, mais le contrat reste valable.");
+c(6,"Lettres et chiffres : pour quels actes ? En cas de différence ?","Acte unilatéral (reconnaissance de dette, caution). Les lettres prévalent. Pas de double exigé.");
+c(6,"Signature électronique : conditions ?","Fiable : authentique, infalsifiable, non réutilisable, inaltérable, irrévocable. Certificat qualifié délivré par un prestataire agréé.");
+c(6,"Aveu judiciaire ou extrajudiciaire ?","Judiciaire : en cours d'instance, irrévocable, lie le juge. Extrajudiciaire : hors instance, apprécié par le juge.");
+c(6,"Serment décisoire ou supplétoire ?","Décisoire : déféré par une partie à l'autre, met fin au litige, s'impose au juge. Supplétoire : déféré d'office par le juge pour compléter une preuve, le juge apprécie.");
+c(6,"Principe en matière de preuve ?","La liberté de la preuve : tout moyen admis par la loi.");
+c(6,"Exception à la liberté de preuve ?","Acte juridique de plus de 1 500 € : écrit obligatoire (authentique ou sous signature privée).",1);
+c(6,"Cinq exceptions à l'exigence d'un écrit au-delà de 1 500 € ?","Convention sur la preuve ; impossibilité morale ou matérielle ; commerçant (actes de commerce) ; commencement de preuve par écrit ; copie fiable.");
+c(6,"Acte mixte et preuve ?","Le non-commerçant peut prouver par tous moyens contre le commerçant. Le commerçant doit produire un écrit contre le non-commerçant au-delà de 1 500 €.");
+c(6,"Commencement de preuve par écrit ?","Écrit émanant de celui contre qui on agit, qui rend vraisemblable le fait allégué. Il permet de compléter par témoignages ou présomptions.");
+c(6,"Impossibilité morale ou matérielle : exemples ?","Morale : famille, amitié, subordination. Matérielle : illettré, force majeure (incendie, vol, inondation).");
+c(6,"Preuve déloyale ou illicite en matière civile ?","Irrecevable (atteinte à la vie privée, à l'image, au secret professionnel, fraude, violence, vol). Admise en matière pénale.");
+c(6,"Quand une preuve déloyale peut-elle être admise en civil ?","À titre exceptionnel : si elle est indispensable à la défense des droits et si l'atteinte aux droits fondamentaux est proportionnée.");
+c(6,"Un SMS est-il une preuve loyale ?","Oui.");
+c(6,"TD : prêt de 500 € sur papier libre, montant laissé en blanc puis complété ?","Écrit non parfait (somme absente en lettres et chiffres à la signature). Mais 500 € < 1 500 € : preuve libre.");
+c(6,"TD : vente de voiture 2 000 €, un seul exemplaire ?","Écrit non parfait : vente = contrat synallagmatique, il faut un double. Et > 1 500 € : écrit exigé.");
+c(6,"TD : bail non signé par le locataire ?","Pas de valeur probante sans signature. Le contrat reste valable.");
+c(6,"TD : mur séparatif présumé mitoyen « sauf titre ou marque du contraire » ?","Présomption mixte.");
+c(6,"TD : enregistrement aux hypothèques = connaissance indiscutable pour les tiers ?","Présomption irréfragable.");
+/* ---------- CHAP 7 : hors cours (à vérifier) ---------- */
+c(7,"Les trois pouvoirs ?","Législatif (Parlement : Assemblée nationale + Sénat), exécutif (Président, Premier ministre, gouvernement : ordonnances, décrets, arrêtés), judiciaire (juridictions).");
+c(7,"Qui vote la loi ?","Le Parlement.");
+c(7,"Qui promulgue la loi ?","Le Président de la République.");
+c(7,"Rétroactivité d'une loi nouvelle ?","Jamais rétroactive en principe. Elle ne s'applique parfois à un contrat en cours que si elle est impérative ou d'ordre public.");
+c(7,"Quand un traité est-il applicable en droit français ?","S'il est négocié, signé et ratifié, et appliqué par les autres États signataires (réciprocité, art. 55).");
+c(7,"Qu'est-ce que la doctrine ?","Les opinions et écrits des auteurs. Jurisprudence : décisions des juges. Coutume : usages.");
+c(7,"Droit de l'UE : droit originaire et dérivé ?","Originaire : traités fondateurs (Lisbonne, TFUE). Dérivé : règlements, directives, décisions, recommandations et avis.");
+c(7,"Recommandations et avis de l'UE : valeur ?","Non obligatoires.");
+c(7,"Qui vote les lois européennes ?","Le Parlement européen.");
+c(7,"Que garantit l'article 6 de la CEDH ?","Le droit à un procès équitable : entendu publiquement, dans un délai raisonnable, par un tribunal indépendant et impartial.");
+c(7,"Principes fondamentaux de la justice ?","Procès équitable, publicité, indépendance et neutralité des juges, double degré, gratuité, continuité, force exécutoire, autorité de la chose jugée.");
+c(7,"Autorité de la chose jugée ?","On ne peut pas remettre en cause ce qu'un juge a tranché.");
+c(7,"Arrêt de rejet ?","Décision de la Cour de cassation qui rejette le pourvoi et termine l'affaire.");
+c(7,"Quand l'appel est-il possible ?","Quand le jugement est rendu en premier ressort. En dernier ressort : pourvoi seulement.");
+c(7,"Litige avec l'État : quelles juridictions ?","Tribunal administratif, cour administrative d'appel, Conseil d'État.");
+c(7,"À partir de quand a-t-on la personnalité juridique ?","À la naissance (né vivant et viable), et dès la conception quand il y va de son intérêt. Elle disparaît à la mort (pas de « mort civile »).");
+c(7,"Absence ?","Personne dont on ne sait pas si elle est vivante ou morte. Pour une disparition en mer : « absente », 10 ans sans nouvelles avant la fin de la personnalité.");
+c(7,"Capacité de jouissance ou d'exercice ?","Jouissance : être titulaire de droits. Exercice : les exercer soi-même. Le mineur a une incapacité d'exercice.");
+c(7,"Tutelle : type d'incapacité ?","Incapacité de protection : le majeur est sans capacité d'exercice.");
+c(7,"Comment acquiert-on le nom de famille ?","Par la filiation et par le mariage.");
+c(7,"Comment naît une personne morale ?","Volonté des membres, rédaction des statuts, immatriculation (RCS) qui donne la personnalité.");
+c(7,"Principes des personnes morales ?","Spécialité (activité limitée à l'objet social) et représentation (agit par ses représentants). Nationalité = siège social.");
+c(7,"Qu'est-ce qu'un bien ?","Un meuble ou un immeuble. Immeuble par nature ou par destination. Meuble par anticipation : ex. une récolte à venir.");
+c(7,"Chose fongible ?","Chose de genre, interchangeable (≠ corps certain).");
+c(7,"Chose commune ?","N'appartient à personne, usage commun à tous.");
+c(7,"Choses productives (fruits) ?","Produit fourni avec périodicité et sans altération de la substance.");
+c(7,"Droits patrimoniaux : trois catégories ?","Réels (propriété d'une voiture), personnels (créance), intellectuels. Évaluables en argent.");
+c(7,"Caractères du patrimoine ?","Émanation de la personne, universalité de droit, indivisible, incessible, composé d'un actif et d'un passif.");
+c(7,"Patrimoine d'affectation ?","Une personne peut avoir plusieurs patrimoines : ex. biens personnels distincts des biens réservés à l'activité de l'artisan.");
+c(7,"Trois éléments du contrat de travail ?","Prestation de travail, rémunération, lien de subordination. L'écrit n'est pas nécessaire pour un CDI.");
+c(7,"Consentement au contrat de travail ?","Libre et éclairé, non vicié : sans erreur, sans violence.");
+c(7,"Période d'essai du CDI ?","Ouvriers et employés : 2 mois ; techniciens et agents de maîtrise : 3 mois ; cadres : 4 mois (le corrigé du DS 2019 disait « aucune réponse juste » pour les cadres : retiens 4 mois).");
+c(7,"CDD : cas de recours ?","Notamment surcroît d'activité, remplacement d'un salarié absent, emploi saisonnier.");
+c(7,"CDD : durée maximale ?","En principe 18 mois, variable selon le motif.");
+c(7,"CDD : transmission au salarié ?","Dans les 2 jours ouvrables.");
+c(7,"CDD : indemnité de fin de contrat ?","Indemnité de précarité : 10 % (6 % possible).");
+c(7,"CDD : rupture anticipée ?","D'un commun accord, faute grave, force majeure, inaptitude constatée par le médecin du travail.");
+c(7,"Suspension du CDD et échéance du terme ?","La suspension ne fait pas obstacle à l'échéance du terme.");
+c(7,"Prud'hommes : juridiction d'exception et paritaire ; composition d'une section ?","2 conseillers salariés + 2 conseillers employeurs.");
+c(7,"Prud'hommes : partage des voix ?","Intervention d'un juge départiteur.");
+c(7,"Prud'hommes : bureau de conciliation ?","Dresse un procès-verbal de conciliation ou de non-conciliation.");
+c(7,"Employeur et usage d'Internet par les salariés ?","Pas d'interdiction totale prévue. Il peut connaître l'usage personnel et professionnel, les heures et les durées de consultation.");
+c(7,"Nomadisme (corrigé du DS) ?","Métier mobile avec exécution de tâches à distance, sans passage obligé par l'entreprise.");
+/* Cas pratiques (style TD) : ajoutés comme cartes de type "cas" */
+const cas = (ch, q, a) => CARDS.push({ch, q, a, p: 0, cas: 1});
+cas(6,"Acte ou fait juridique ? Une tempête s'abat sur une forêt domaniale.","Fait juridique : événement naturel qui produit des effets non recherchés.");
+cas(6,"Acte ou fait juridique ? Le fils du voisin incendie des voitures.","Fait juridique illicite (volontaire) : il engage la responsabilité, la preuve est libre.");
+cas(6,"Acte ou fait juridique ? Une convention collective est signée après une grève.","Acte juridique (manifestation de volonté) ; la grève elle-même est un fait.");
+cas(6,"Écrit parfait ? Un prêt de 500 € est écrit sur papier libre, le montant est laissé en blanc puis complété par le prêteur.","Non : la somme n'était pas portée en lettres et chiffres par celui qui s'engage au moment de la signature. Acte unilatéral : pas de double exigé. Comme 500 € < 1 500 €, la preuve reste libre.");
+cas(6,"Écrit parfait ? Un cousin prête 500 € et c'est le prêteur lui-même qui a écrit la somme sur la reconnaissance de dette.","Non : la mention en lettres et en chiffres doit émaner de celui qui s'engage (l'emprunteur). Montant < 1 500 € : la preuve reste libre.");
+cas(6,"Écrit parfait ? Vente d'une voiture 2 000 €, un seul exemplaire signé par les deux parties.","Non : vente = contrat synallagmatique, il faut un original par partie. Et > 1 500 € : un écrit est exigé.");
+cas(6,"Écrit parfait ? Un bail n'est pas signé par le locataire.","Non : sans signature, pas de valeur probante. Le contrat reste valable.");
+cas(6,"Écrit parfait ? Une facture de réparation et une lettre-attestation d'Ernest.","Non : facture = autre écrit, attestation = témoignage. Preuves imparfaites, le juge apprécie.");
+cas(6,"Quel type de présomption ? « La bonne foi est toujours présumée ».","Présomption simple : on peut apporter la preuve contraire.");
+cas(4,"Mme Belissen, 82 ans, sous tutelle, a signé seule un contrat. Qui peut agir et comment ?","Son tuteur, par une action en nullité (le majeur sous tutelle n'a pas la capacité d'exercice).");
+cas(4,"M. Haddad, 45 ans, subit un dégât des eaux. Qui agit ?","Lui-même : majeur capable. Fondement : responsabilité pour faute (art. 1240 C. civ.).");
+cas(4,"La société MenuPro (SARL) reçoit de la marchandise non conforme. Qui agit ?","La société, représentée par sa gérante Mme Diaye (responsabilité contractuelle).");
+cas(4,"Thomas, associé de la société Comptabilis, veut agir contre Digitalcom pour un préjudice de 12 000 € causé à la société. Peut-il ?","Non : effet relatif du contrat (art. 1199). La société agit par son gérant devant le tribunal de commerce. Non prescrit (5 ans, L110-4).");
+cas(4,"Dépendance construite en 1992, découverte en 2020, le voisin revendique le terrain en 2023. Issue ?","Le droit de propriété est imprescriptible (art. 2227), mais l'usucapion trentenaire (art. 2272) est acquise en 2022 : le possesseur l'emporte au fond.");
+cas(4,"Arrêt notifié le 3 janvier 2024, pourvoi formé le 10 avril 2024. Recevable ?","Non : forclusion. Délai de 2 mois (art. 612 CPC), même reporté au premier jour ouvrable.");
+cas(5,"M. Bergot et son ex-compagne se disputent sur le droit de visite. Quel mode de règlement ?","Médiation familiale : le lien est à préserver, un tiers aide au dialogue.");
+cas(5,"Alexis conteste son licenciement. Quel mode ?","Conciliation devant le BCO du conseil de prud'hommes, étape obligatoire avant le jugement.");
+cas(5,"Mme Laurent a acheté un téléviseur défectueux, le vendeur refuse. Quel mode ?","Médiation de la consommation : gratuite pour le consommateur.");
+cas(5,"Mme Caron conclut un partenariat avec une entreprise canadienne et veut prévoir le règlement des futurs litiges. Quel mode ?","Clause compromissoire (arbitrage) : entre professionnels, international, litiges à venir.");
+cas(3,"Luc (Caen) poursuit Bastien (Rouen) : voiture d'occasion à 3 900 €, compteur truqué. Quel tribunal ? Avocat obligatoire ?","Tribunal judiciaire de Rouen, domicile du défendeur (en pratique tribunal de proximité, car moins de 10 000 €). Avocat non obligatoire. Une plainte pour escroquerie relèverait du tribunal correctionnel.");
+cas(3,"Mercier et fils (Nantes) poursuit Machines-Outils (Paris) : matériel à 12 000 € livré à Tours. Quel tribunal ?","Tribunal de commerce de Paris (siège du défendeur). Option : Tours (lieu de livraison). Avocat obligatoire (> 10 000 €).");
+cas(2,"Une loi est promulguée mais pas encore publiée. M. Proprio veut s'en prévaloir contre son locataire. Peut-il ?","Non : sans publication, la loi n'est ni applicable ni opposable.");
+cas(2,"Un excès de vitesse entraîne une confiscation du véhicule, jugée contraire au droit de propriété. Quel mécanisme ?","La QPC : question soulevée en cours de procès, transmise à la Cour de cassation ou au Conseil d'État, puis au Conseil constitutionnel.");
+cas(1,"Un couple non marié : l'un des deux est infidèle. Règle de droit ?","Non, règle morale : aucune sanction juridique. Entre époux, c'est un devoir juridique (art. 212 C. civ.).");
+
+// Q(chapitre, énoncé, options, bonnes réponses (indices), explication, ds?)
+const QCM = [];
+const NONE = "Aucune de ces réponses n'est juste";
+const Q = (ch, q, o, a, e, ds) => QCM.push({ch, q, o, a, e, ds: ds ? 1 : 0});
+
+/* CHAP 1 */
+Q(1,"Le droit objectif désigne :",["Une prérogative reconnue à une personne","L'ensemble des règles de conduite obligatoires dans une société","Les droits patrimoniaux uniquement",NONE],[1],"Le droit objectif = les règles. La prérogative individuelle = droit subjectif.");
+Q(1,"Le droit positif est :",["Le droit idéal, tel qu'il devrait être","Le droit objectif applicable dans un État","L'ensemble des droits subjectifs d'une personne",NONE],[1],"Droit positif = droit objectif en vigueur.");
+Q(1,"Le droit de vote d'un Français majeur est :",["Un droit objectif pour le majeur, subjectif pour le mineur","Un droit subjectif qui naît avec la majorité, fondé sur une règle objective","Une règle morale",NONE],[1],"La règle (objective) donne naissance à un droit subjectif quand les conditions sont remplies.");
+Q(1,"Quelles sont les fonctions du droit ? (plusieurs réponses possibles)",["Traduire les valeurs collectives","Organiser la vie en société","Civiliser les relations sociales","Assurer la laïcité"],[0,1,2],"Le corrigé du DS retient les trois premières.",1);
+Q(1,"Combien de caractères la règle de droit a-t-elle ?",["Deux","Trois","Quatre","Cinq"],[1],"Générale et impersonnelle, obligatoire et coercitive, permanente.");
+Q(1,"Une règle qui ne s'applique que si les personnes le veulent est :",["Impérative","Supplétive","Dispositive",NONE],[2],"Supplétive : s'applique sauf volonté contraire. Dispositive : seulement si on le veut.");
+Q(1,"Le régime de la communauté réduite aux acquêts s'applique sauf volonté contraire des époux. C'est une règle :",["Impérative","Supplétive","Dispositive",NONE],[1],"Elle s'applique par défaut.");
+Q(1,"La séparation de biens par contrat de mariage relève d'une règle :",["Impérative","Supplétive","Dispositive",NONE],[2],"Elle n'existe que si les époux la choisissent.");
+Q(1,"Payer ses impôts relève d'une règle :",["Impérative","Supplétive","Dispositive",NONE],[0],"À respecter en toute circonstance.");
+Q(1,"Qui prononce la sanction d'une règle de droit ?",["La victime","L'autorité judiciaire","Le groupe social","La personne qui a subi un tort"],[1],"Nul ne peut se faire justice à lui-même.");
+Q(1,"Quelle règle n'est PAS sanctionnée par l'autorité publique ?",["Règle morale","Règle pénale","Règle civile","Règle fiscale"],[0],"La morale n'a que des sanctions informelles.");
+Q(1,"Le droit pénal relève :",["Uniquement du droit public","Uniquement du droit privé","À la frontière du droit public et du droit privé",NONE],[2],"L'État punit (public) mais il encadre aussi les relations entre particuliers.");
+Q(1,"Le droit bancaire relève du droit :",["Public","Privé","Pénal",NONE],[1],"Rapports entre personnes privées.",1);
+Q(1,"Un litige entre un salarié et son employeur pour harcèlement moral relève principalement du droit :",["Fiscal","Social (du travail)","Constitutionnel","Administratif"],[1],"Avec une dimension pénale possible.");
+Q(1,"Le droit de l'environnement est :",["Une branche du droit privé","Une branche du droit public","À la frontière du public et du privé",NONE],[2],"Il concerne personnes privées et publiques.");
+Q(1,"Quel est l'objectif du droit public ?",["L'intérêt général","La conciliation des intérêts particuliers","La liberté contractuelle",NONE],[0],"Droit privé : concilier les intérêts.");
+Q(1,"Entre époux, la fidélité est :",["Uniquement une règle morale","Une règle juridique (art. 212 C. civ.)","Ni l'une ni l'autre",NONE],[1],"Pour un couple non marié, c'est seulement moral.");
+Q(1,"L'obligation d'aider sa famille en difficulté est :",["Seulement morale","Seulement juridique","À la fois morale et juridique (obligation alimentaire)",NONE],[2],"Art. 205 s. C. civ.");
+
+/* CHAP 2 */
+Q(2,"Quel est l'ordre de la hiérarchie des normes ?",["Loi > Constitution > règlement","Constitution > traités > lois > règlements","Traités > Constitution > lois > règlements","Constitution > lois > traités > règlements"],[1],"La Constitution domine, puis traités (art. 55), lois, règlements.");
+Q(2,"Un règlement européen est :",["Obligatoire dans ses objectifs seulement","Obligatoire dans tous ses éléments et directement applicable","À transposer par chaque État",NONE],[1],"La directive, elle, doit être transposée.");
+Q(2,"Une directive européenne :",["S'applique directement sans transposition","Fixe des objectifs, les États choisissent les moyens","Est facultative","Est un traité fondateur"],[1],"Obligatoire dans les objectifs.");
+Q(2,"Le Conseil constitutionnel contrôle :",["La conformité de la loi à la Constitution","La conformité de la loi aux traités","La légalité des règlements",NONE],[0],"Le contrôle de conventionnalité est exercé par tout juge.",1);
+Q(2,"La conformité d'une loi à la Constitution est contrôlée par :",["Le Conseil d'État","La Cour de cassation","Le Conseil constitutionnel","Le Tribunal des conflits"],[2],"Exclusivement le Conseil constitutionnel.",1);
+Q(2,"Combien d'étapes compte la procédure législative ?",["4","5","6","7"],[2],"Initiative, discussion, vote, contrôle, promulgation, publication.");
+Q(2,"La loi est promulguée par :",["Le Premier ministre","Le président du Sénat","Le président de la République","Le Conseil constitutionnel"],[2],"Il constate que la loi a été adoptée en termes identiques.",1);
+Q(2,"Qui a l'initiative de la loi ordinaire ?",["Le gouvernement uniquement","Les parlementaires uniquement","Concurremment le gouvernement et les parlementaires",NONE],[2],"Projets de loi (gouvernement) et propositions de loi (parlementaires).",1);
+Q(2,"Qu'est-ce que la navette parlementaire ?",["Le va-et-vient du texte entre les deux chambres","Le transport du texte au Conseil constitutionnel","La publication au Journal officiel",NONE],[0],"Jusqu'à un vote en termes identiques.");
+Q(2,"Si les deux chambres ne s'accordent pas après la CMP :",["La loi est abandonnée","Le Sénat a le dernier mot","L'Assemblée nationale a le dernier mot","Le Président tranche"],[2],"Dernier mot à l'Assemblée nationale.");
+Q(2,"Qu'est-ce qui rend une loi applicable et opposable ?",["Son vote","Sa promulgation","Sa publication au Journal officiel",NONE],[2],"Loi promulguée mais non publiée = inapplicable.");
+Q(2,"D'après le corrigé du DS 2019, la loi a force obligatoire à compter de :",["Son vote","Sa promulgation","Sa publication","Son contrôle par le Conseil constitutionnel"],[1],"Nuance : l'opposabilité aux citoyens dépend de la publication.",1);
+Q(2,"Une loi nouvelle est :",["Toujours rétroactive","Jamais rétroactive en principe","Toujours rétroactive pour tous les contrats",NONE],[1],"Principe de non-rétroactivité.",1);
+Q(2,"La QPC permet :",["De contester une loi devant le Conseil constitutionnel en cours de procès","De contester un règlement","De saisir la CEDH","De contester un traité"],[0],"Art. 61-1 de la Constitution.");
+Q(2,"Qui transmet la QPC au Conseil constitutionnel ?",["Le juge saisi, directement","La Cour de cassation ou le Conseil d'État","Le Président de la République","Le Parlement"],[1],"Le juge la transmet au Conseil d'État ou à la Cour de cassation, qui saisit le Conseil.");
+Q(2,"Le contrôle de conventionnalité :",["Compare la loi à la Constitution","Compare la loi à un traité","Est réservé au Conseil constitutionnel","Compare un règlement à une loi"],[1],"Il est exercé par tout juge (art. 55).");
+Q(2,"Dans l'arrêt du 24 avril 2001, la Cour de cassation fait prévaloir :",["La loi du 19 janvier 2000","L'article 6 §1 de la CEDH","La Constitution",NONE],[1],"Procès équitable : le législateur ne peut influer sur un litige en cours.");
+Q(2,"Le traité de Lisbonne relève :",["Du droit dérivé de l'UE","Du droit originaire de l'UE","Du droit français uniquement",NONE],[1],"Droit originaire = traités fondateurs.",1);
+Q(2,"Un règlement européen contredit une disposition du Code du travail :",["Le Code du travail l'emporte","Le règlement l'emporte","Le juge choisit librement",NONE],[1],"Primauté du droit de l'UE (art. 55).");
+Q(2,"Un traité est applicable en droit interne si : (plusieurs réponses possibles)",["Il est négocié, signé et ratifié","Il est appliqué par les autres États signataires","Il est postérieur à toute loi","Il a été voté par l'Assemblée seule"],[0,1],"Condition de réciprocité (art. 55).",1);
+
+/* CHAP 3 */
+Q(3,"Combien y a-t-il de Cours de cassation en France ?",["Une","Deux (civile et pénale)","Une par cour d'appel",NONE],[0],"Une seule, à Paris.");
+Q(3,"Un litige entre un particulier et une mairie relève de :",["Le tribunal judiciaire","Le tribunal administratif","Le tribunal de proximité","Le tribunal de commerce"],[1],"Ordre administratif.");
+Q(3,"Un différend avec l'État peut être porté devant : (plusieurs réponses possibles)",["Le tribunal administratif","La cour administrative d'appel","Le Conseil d'État","La Cour de cassation"],[0,1,2],"Ordre administratif.",1);
+Q(3,"Qui tranche un conflit de compétence entre ordre administratif et ordre judiciaire ?",["Le Conseil d'État","La Cour de cassation","Le Tribunal des conflits","Le Conseil constitutionnel"],[2],"Son rôle est d'arbitrer.");
+Q(3,"Le Conseil d'État est :",["Un juge du fond uniquement","Un juge de cassation, parfois premier et dernier ressort, et conseiller du gouvernement","Une juridiction judiciaire",NONE],[1],"Fonction juridictionnelle et consultative.");
+Q(3,"Le tribunal de proximité est compétent pour les litiges civils jusqu'à :",["1 500 €","5 000 €","10 000 €","50 000 €"],[2],"Petites créances de la vie quotidienne.");
+Q(3,"Les juges du tribunal de commerce sont :",["Des magistrats professionnels","Des juges consulaires non professionnels élus par leurs pairs","Des conseillers paritaires",NONE],[1],"Bénévoles issus du monde des affaires.");
+Q(3,"Les conseillers prud'hommes sont :",["Des magistrats professionnels","Des juges consulaires","Des non-professionnels, salariés et employeurs à parts égales",NONE],[2],"Juridiction paritaire.");
+Q(3,"Le conseil de prud'hommes est une juridiction :",["De droit commun","D'exception et paritaire","Administrative",NONE],[1],"Compétence limitée aux litiges individuels du travail.",1);
+Q(3,"Une section de prud'hommes comprend :",["2 conseillers salariés et 2 employeurs","1 salarié et 1 employeur","3 salariés et 3 employeurs","1 magistrat et 2 conseillers"],[0],"Quatre conseillers, à parité.",1);
+Q(3,"En cas de partage des voix aux prud'hommes :",["Le président du conseil tranche","Le président du tribunal d'instance tranche","Un juge départiteur intervient","L'affaire est abandonnée"],[2],"Le juge départiteur.",1);
+Q(3,"Le bureau de conciliation des prud'hommes dresse :",["Un procès-verbal de conciliation ou de non-conciliation","Un jugement","Une sentence arbitrale",NONE],[0],"Puis bureau de jugement si échec.");
+Q(3,"Le tribunal de police juge :",["Les contraventions","Les délits","Les crimes","Les litiges civils"],[0],"Contraventions (5 classes).");
+Q(3,"Le tribunal correctionnel juge :",["Les contraventions","Les délits","Les crimes",NONE],[1],"Vol, escroquerie, abus de confiance, violences…");
+Q(3,"La cour d'assises comprend :",["Un président, 2 assesseurs et 6 jurés","5 magistrats professionnels","Un juge unique",NONE],[0],"La cour criminelle départementale a 5 magistrats professionnels.");
+Q(3,"Le tribunal compétent est en principe celui :",["Du demandeur","Du défendeur","Du lieu de la décision","Choisi par le juge"],[1],"Lieu de domicile ou siège du défendeur.",1);
+Q(3,"Une clause attributive de compétence est valable si : (plusieurs réponses possibles)",["Elle porte sur la compétence territoriale","Elle est très apparente","Toutes les parties sont commerçantes","Elle modifie la compétence matérielle"],[0,1,2],"Trois conditions cumulatives.");
+Q(3,"Un arrêt est rendu par : (plusieurs réponses possibles)",["La Cour de cassation","La cour d'assises","La cour d'appel","Le tribunal de commerce"],[0,1,2],"Un jugement émane d'une juridiction de 1re instance.",1);
+Q(3,"L'appel est possible quand le jugement est rendu :",["En premier ressort","En dernier ressort","Dans tous les cas",NONE],[0],"En dernier ressort : pourvoi seulement.",1);
+Q(3,"La Cour de cassation :",["Rejuge les faits","Juge en droit et vérifie la bonne application de la règle","Est un troisième degré de juridiction",NONE],[1],"Pas un troisième degré.",1);
+Q(3,"Un arrêt de rejet de la Cour de cassation :",["Casse la décision attaquée","Rejette le pourvoi et termine l'affaire","Renvoie l'affaire devant une autre cour",NONE],[1],"La décision attaquée devient définitive.",1);
+Q(3,"Après une cassation avec renvoi :",["L'affaire est rejugée devant une autre juridiction","L'affaire est terminée","La Cour de cassation rejuge les faits",NONE],[0],"Casse avec renvoi.");
+Q(3,"La Cour européenne des droits de l'homme siège à :",["Luxembourg","Strasbourg","Bruxelles","La Haye"],[1],"Conseil de l'Europe. La CJUE siège à Luxembourg.");
+Q(3,"La CEDH peut-elle annuler une décision d'une juridiction française ?",["Oui, comme juridiction d'appel","En principe non","Oui, si la loi est contraire","Oui, après cassation"],[1],"Elle n'est pas une juridiction d'appel.");
+Q(3,"La question préjudicielle est posée :",["Par le juge national à la CJUE","Par un justiciable à la CEDH","Par la Cour de cassation au Conseil constitutionnel",NONE],[0],"Sur le sens ou la validité d'une règle de l'UE.");
+Q(3,"Le parquet :",["Juge les affaires pénales","Exerce l'action publique et requiert, sans juger","Est composé de juges inamovibles",NONE],[1],"Il représente la société.");
+Q(3,"Les magistrats du siège sont :",["Debout à l'audience et hiérarchisés","Indépendants et inamovibles","Dirigés par le garde des Sceaux",NONE],[1],"Le parquet est hiérarchisé.");
+Q(3,"Un salarié habite Nîmes, travaille à Montpellier, son employeur est à Orléans. Le conseil de prud'hommes compétent est :",["Nîmes","Montpellier","Orléans","Paris"],[1],"Lieu du travail (R1412-1). Option : lieu d'engagement ou siège.");
+Q(3,"Deux sociétés commerciales en litige, défenderesse à Bordeaux. Tribunal ?",["Tribunal judiciaire de Bordeaux","Tribunal de commerce de Bordeaux","Prud'hommes de Bordeaux",NONE],[1],"Commerçants : tribunal de commerce, siège du défendeur.");
+Q(3,"Mélanie (domiciliée à Rennes) commet un délit de fuite près de Quimper. Tribunal ?",["Tribunal correctionnel de Quimper","Tribunal de police de Rennes","Cour d'assises","Tribunal judiciaire de Rennes"],[0],"Délit : tribunal correctionnel, lieu de l'infraction.");
+Q(3,"Acte mixte : un non-commerçant assigne un commerçant. Le demandeur :",["Doit saisir le tribunal de commerce","Doit saisir le tribunal civil","Peut choisir entre civil et commerce",NONE],[2],"Si le commerçant demande : civil obligatoire.");
+/* CHAP 4 */
+Q(4,"Qui est le demandeur ?",["Celui qui est assigné","Celui qui prend l'initiative de l'action","Le juge",NONE],[1],"Le défendeur est celui qui est visé.");
+Q(4,"L'assignation est rédigée par :",["Le juge","Un avocat","Le greffier","Le commissaire de justice"],[1],"Elle est ensuite délivrée par un commissaire de justice.");
+Q(4,"Conditions de recevabilité de l'action : (plusieurs réponses possibles)",["Intérêt","Qualité","Capacité","Fortune du demandeur"],[0,1,2],"Plus : délais et absence de fin de non-recevoir.");
+Q(4,"Qui agit en justice pour un mineur non émancipé ?",["Lui-même","Ses représentants légaux","Le procureur",NONE],[1],"Parents ou tuteur.");
+Q(4,"Un majeur sous curatelle :",["Perd toute capacité","Conserve sa capacité mais est assisté pour certains actes","Est représenté en tout","A la même situation que sous tutelle"],[1],"Curatelle = assistance. Tutelle = représentation.");
+Q(4,"Le défaut de capacité ou de pouvoir est sanctionné par :",["La prescription","La forclusion","La nullité de l'acte de procédure",NONE],[2],"Nullité.");
+Q(4,"Dans une SARL, qui représente la société en justice ?",["Le président","Le gérant","Le directeur général",NONE],[1],"SARL, SNC, société civile : gérant.");
+Q(4,"Dans une SAS, qui représente la société ?",["Le gérant","Le président","Le président du directoire",NONE],[1],"SAS : président.");
+Q(4,"L'intérêt à agir doit être : (plusieurs réponses possibles)",["Légitime","Direct et personnel","Collectif obligatoirement","Toujours financier"],[0,1],"Avantage personnel, légitime, direct et personnel.");
+Q(4,"La qualité pour agir :",["Se confond avec l'intérêt","Est le titre juridique donné par la loi quand elle réserve l'action","Est inutile en matière civile",NONE],[1],"Exemple : divorce réservé aux époux.");
+Q(4,"On peut avoir un intérêt à agir sans avoir qualité pour agir :",["Vrai","Faux"],[0],"Ce sont deux conditions distinctes.");
+Q(4,"Le délai de prescription de droit commun est de :",["1 an","2 ans","5 ans","10 ans"],[2],"Art. 2224 C. civ., à compter de la connaissance des faits.");
+Q(4,"La prescription des actions réelles immobilières est de :",["5 ans","10 ans","30 ans","20 ans"],[2],"Selon le cours : 30 ans.");
+Q(4,"Quelle différence essentielle entre prescription et forclusion ?",["La prescription peut être interrompue ou suspendue, pas la forclusion","La forclusion peut être interrompue, pas la prescription","Aucune","La forclusion s'applique seulement en matière pénale"],[0],"Forclusion : délai strict.");
+Q(4,"Le délai d'appel est de :",["15 jours","1 mois","2 mois","5 ans"],[1],"Art. 538 CPC. Forclusion.");
+Q(4,"Le délai du pourvoi en cassation est de :",["1 mois","2 mois","3 mois","5 ans"],[1],"Art. 612 CPC. Forclusion.");
+Q(4,"Entre commerçants, la prescription des obligations est de :",["2 ans","5 ans","10 ans","30 ans"],[1],"Art. L110-4 C. com.");
+Q(4,"La garantie décennale court :",["10 ans à compter de la réception","10 ans à compter de la découverte","5 ans à compter de la réception",NONE],[0],"Art. 1792 C. civ.");
+Q(4,"Une assignation annulée pour vice de forme :",["Fait perdre le bénéfice de l'interruption de la prescription","Maintient l'interruption (art. 2241)","Éteint l'action",NONE],[1],"L'effet interruptif est conservé.");
+Q(4,"L'avocat est obligatoire :",["Toujours","En principe devant le tribunal judiciaire","Jamais","Seulement au pénal"],[1],"Exceptions : certaines demandes jusqu'à 10 000 € là où la loi le permet.");
+Q(4,"La procédure civile est :",["Inquisitoire","Accusatoire","Mixte","Arbitrale"],[1],"Les parties mènent le procès et prouvent.");
+Q(4,"Dans un système accusatoire, la charge de la preuve repose sur :",["Le juge","Les parties","Le procureur",NONE],[1],"Le juge arbitre.",1);
+Q(4,"La procédure pénale est :",["Accusatoire","Inquisitoire","Mixte : inquisitoire à l'enquête, plus accusatoire à l'audience",NONE],[2],"Système mixte.");
+Q(4,"Un tiers à un contrat veut s'en prévaloir. Principe applicable :",["Effet relatif des contrats (art. 1199)","Force obligatoire universelle","Prescription de 30 ans",NONE],[0],"Le contrat n'a d'effet qu'entre les parties.");
+Q(4,"Un jugement est notifié le 15 février 2024. L'appel est formé le 20 avril 2024. L'appel est :",["Recevable","Forclos","Prescrit à 5 ans",NONE],[1],"Délai d'un mois dépassé.");
+
+/* CHAP 5 */
+Q(5,"Les MARD :",["Remplacent la justice étatique","Complètent la justice étatique","Sont interdits aux commerçants",NONE],[1],"Ils complètent, ne concurrencent pas.");
+Q(5,"L'arbitrage est :",["Un mode amiable","Un mode juridictionnel privé","Un mode judiciaire public",NONE],[1],"L'arbitre tranche.",1);
+Q(5,"Le conciliateur de justice est : (plusieurs réponses possibles)",["Bénévole","Assermenté","Nommé par le premier président de la cour d'appel","Rémunéré par les parties"],[0,1,2],"Conciliation gratuite.");
+Q(5,"Le conciliateur :",["Ne propose jamais de solution","Peut proposer une solution","Tranche le litige",NONE],[1],"Différence avec le médiateur.",1);
+Q(5,"La médiation est en principe :",["Gratuite","Payante (sauf consommation)","Toujours obligatoire",NONE],[1],"Gratuite pour le consommateur en médiation de la consommation.");
+Q(5,"La médiation est un mode :",["Juridictionnel","Conventionnel","Étatique",NONE],[1],"Elle repose sur l'accord des parties.",1);
+Q(5,"Le médiateur est désigné :",["Par les parties (ou par le juge avec leur accord)","Uniquement par le juge","Par le procureur",NONE],[0],"Le juge ne l'impose pas.",1);
+Q(5,"L'intervention d'un médiateur pendant une procédure :",["Dessaisit le juge","N'entraîne pas le dessaisissement du juge","Interrompt définitivement la procédure",NONE],[1],"Le juge reste saisi.",1);
+Q(5,"La durée d'une médiation judiciaire est de :",["3 mois renouvelable une fois","6 mois non renouvelable","1 an","1 mois"],[0],"3 mois, renouvelable une fois pour la même période.",1);
+Q(5,"Quelle médiation est gratuite pour le consommateur ?",["Médiation familiale","Médiation de la consommation","Médiation commerciale",NONE],[1],"Le professionnel doit communiquer les coordonnées du médiateur.");
+Q(5,"Le Défenseur des droits relève de :",["La médiation publique","L'arbitrage","La conciliation judiciaire",NONE],[0],"Autorité administrative indépendante.");
+Q(5,"Un accord issu de médiation avec concessions réciproques est :",["Une sentence","Une transaction","Un jugement",NONE],[1],"Il peut être homologué.");
+Q(5,"Tentative de conciliation obligatoire avant saisine du juge pour :",["Les demandes en paiement jusqu'à 5 000 €","Toutes les demandes","Les demandes supérieures à 10 000 €",NONE],[0],"Sauf exceptions. À défaut : irrecevabilité.");
+Q(5,"Le conciliateur ne répond pas dans les 3 mois :",["Il faut attendre indéfiniment","La saisine directe du juge est possible","L'action est prescrite",NONE],[1],"Délai de 3 mois.");
+Q(5,"Aux prud'hommes, la phase de conciliation est assurée par :",["Le bureau de jugement","Le bureau de conciliation et d'orientation","Le juge départiteur",NONE],[1],"BCO.");
+Q(5,"Une clause de médiation préalable est valable si : (plusieurs réponses possibles)",["Elle est claire et précise","Elle est acceptée par les parties","Elle est écrite en petits caractères dans un document inconnu","Elle est réservée aux consommateurs"],[0,1],"Dans un document distinct : opposable si connue et acceptée.");
+Q(5,"Saisine du juge sans tentative alors que le contrat l'impose :",["Irrecevabilité définitive","Irrecevabilité temporaire, régularisable","Nullité du contrat",NONE],[1],"Elle cesse dès que la tentative est engagée.");
+Q(5,"La transaction est : (plusieurs réponses possibles)",["Un contrat","Fondée sur des concessions réciproques","Un jugement","Écrite"],[0,1,3],"Écrit mentionnant l'objet et les concessions.");
+Q(5,"Quel effet principal a la transaction ?",["Elle ouvre un appel","Elle met fin au litige","Elle suspend la prescription pour toujours",NONE],[1],"Elle empêche une nouvelle action sur le même objet.");
+Q(5,"Pour prévoir un recours à l'arbitrage pour de futurs litiges, on utilise :",["Un compromis d'arbitrage","Une clause compromissoire","Une transaction",NONE],[1],"Le compromis intervient après la naissance du litige.",1);
+Q(5,"La clause compromissoire est interdite :",["Entre professionnels","Dans les contrats de travail et pour les consommateurs","Dans les contrats internationaux",NONE],[1],"Non-professionnels et contrats de travail.");
+Q(5,"Le compromis d'arbitrage doit :",["Être oral","Définir précisément l'objet du litige","Désigner obligatoirement le juge",NONE],[1],"Écrit à peine de nullité.");
+Q(5,"L'arbitre qui statue en équité est :",["Un juge d'exception","Un amiable compositeur","Un juge départiteur",NONE],[1],"Il n'applique pas strictement la règle de droit.",1);
+Q(5,"La sentence arbitrale a-t-elle force exécutoire par elle-même ?",["Oui","Non, il faut l'exequatur du juge"],[1],"Elle a l'autorité de la chose jugée.");
+Q(5,"Un arbitrage ad hoc est :",["Organisé par les parties elles-mêmes","Confié à une institution permanente","Obligatoire pour les consommateurs",NONE],[0],"Institutionnel = via une institution.",1);
+Q(5,"Un litige couvert par une convention d'arbitrage est porté devant le juge. Il :",["Statue","Se déclare incompétent (en principe)","Renvoie à la CEDH",NONE],[1],"Sauf convention manifestement nulle ou inapplicable.");
+Q(5,"TD : deux voisins se disputent sur l'élagage d'arbres. Mode approprié :",["Arbitrage","Conciliation (tentative préalable obligatoire)","Procédure pénale",NONE],[1],"Plantations : conciliation obligatoire.");
+Q(5,"TD : conflit sur le droit de visite des enfants :",["Médiation familiale","Arbitrage","Médiation de la consommation",NONE],[0],"Lien à préserver.");
+
+/* CHAP 6 */
+Q(6,"Selon l'art. 1353 C. civ., la preuve incombe d'abord :",["Au défendeur","Au demandeur","Au juge",NONE],[1],"Puis au défendeur s'il avance des éléments contraires.",1);
+Q(6,"Une présomption irréfragable :",["Admet la preuve contraire","N'admet pas la preuve contraire","Est posée par le juge",NONE],[1],"Sauf aveu judiciaire ou serment.",1);
+Q(6,"La présomption de paternité (art. 312) est :",["Irréfragable","Simple","Mixte",NONE],[1],"Irréfragable jusqu'en 1972.");
+Q(6,"La présomption de mitoyenneté d'un mur « sauf titre ou marque du contraire » est :",["Simple","Mixte","Irréfragable",NONE],[1],"Renversable par certains moyens seulement.");
+Q(6,"Une présomption légale :",["Déplace la charge de la preuve","Est tirée par le juge","N'a aucun effet",NONE],[0],"La loi dispense le demandeur de prouver le fait inconnu.");
+Q(6,"Une présomption de fait consiste à :",["Tirer d'un fait connu un fait inconnu","Imposer une preuve écrite","Lier le juge à une preuve parfaite",NONE],[0],"Corrigé du DS.",1);
+Q(6,"Qu'est-ce qu'un acte juridique ?",["Un événement produisant des effets non voulus","Une manifestation de volonté destinée à produire des effets voulus","Un fait dommageable",NONE],[1],"Vente, bail, testament…");
+Q(6,"Un événement qui produit des effets juridiques non recherchés est :",["Un acte juridique","Un fait juridique","Un contrat",NONE],[1],"Accident, décès, inondation…");
+Q(6,"Un fait naturel (tempête) est :",["Un acte juridique","Un fait juridique",NONE],[1],"Il se rattache à la vie de l'homme.",1);
+Q(6,"Un incendie causé par l'imprudence d'un voisin est :",["Un acte juridique","Un fait juridique involontaire illicite",NONE],[1],"Imprudence, négligence.");
+Q(6,"La constitution d'une SARL est :",["Un fait","Un acte","Une présomption",NONE],[1],"Manifestation de volonté.");
+Q(6,"Quelles sont des preuves parfaites ? (plusieurs réponses possibles)",["Acte authentique","Acte sous signature privée","Témoignage","Aveu judiciaire"],[0,1,3],"Plus : serment décisoire et présomptions irréfragables.",1);
+Q(6,"Quelles sont des preuves imparfaites ? (plusieurs réponses possibles)",["Courriels et SMS","Témoignage","Serment décisoire","Aveu extrajudiciaire"],[0,1,3],"Le juge apprécie souverainement.");
+Q(6,"Un acte authentique fait foi :",["Jusqu'à preuve du contraire","Jusqu'à inscription de faux",NONE],[1],"Procédure lourde.");
+Q(6,"Un acte sous signature privée fait foi :",["Jusqu'à inscription de faux","Jusqu'à preuve du contraire",NONE],[1],"Fait foi jusqu'à preuve du contraire. Le DS 2019 parle d'« aucun formalisme particulier » ; le cours exige la signature, le double exemplaire (contrat synallagmatique) et lettres et chiffres (acte unilatéral).",1);
+Q(6,"Pour un contrat synallagmatique sous seing privé, il faut :",["Un seul exemplaire","Autant d'originaux que de parties","Un témoin",NONE],[1],"Sinon l'acte est nul comme preuve.");
+Q(6,"Une reconnaissance de dette doit mentionner la somme :",["En chiffres uniquement","En lettres et en chiffres","Par témoin",NONE],[1],"En cas de différence, les lettres prévalent.");
+Q(6,"L'aveu judiciaire :",["Se fait hors instance","S'impose au juge et est irrévocable","Est apprécié librement par le juge",NONE],[1],"L'aveu extrajudiciaire est apprécié par le juge.",1);
+Q(6,"Le serment décisoire :",["Est déféré d'office par le juge","Est déféré par une partie à l'autre et met fin au litige","N'a aucun effet",NONE],[1],"Le supplétoire est déféré par le juge.");
+Q(6,"Pour prouver un acte juridique de plus de 1 500 €, on exige :",["Un écrit","Un témoin","Un serment",NONE],[0],"Sauf exceptions.");
+Q(6,"Exceptions à l'exigence d'un écrit : (plusieurs réponses possibles)",["Convention sur la preuve","Impossibilité morale ou matérielle","Commencement de preuve par écrit","Preuve par rumeur"],[0,1,2],"Plus : commerçant, copie fiable.");
+Q(6,"Un commencement de preuve par écrit doit :",["Émaner de celui contre qui on agit","Émaner du demandeur","Être une photographie",NONE],[0],"Il rend vraisemblable le fait allégué.");
+Q(6,"Entre commerçants, la preuve des actes de commerce est :",["Libre","Toujours écrite","Par serment",NONE],[0],"Livre comptable, bon de commande, facture…");
+Q(6,"En matière civile, une preuve déloyale ou illicite est :",["Toujours admise","En principe irrecevable","Toujours exigée",NONE],[1],"Admise à titre exceptionnel si indispensable et proportionnée.");
+Q(6,"En matière pénale, la preuve est :",["Libre","Écrite uniquement","Par serment uniquement",NONE],[0],"Preuve admise plus largement.");
+Q(6,"La loi doit-elle être prouvée ?",["Oui, par le demandeur","Non, le juge la connaît"],[1],"On prouve les faits ou l'acte juridique.");
+Q(6,"TD : prêt de 500 € sur papier libre, la somme est écrite par le prêteur. Écrit parfait ?",["Oui","Non, la mention doit émaner de celui qui s'engage",NONE],[1],"Mais 500 € < 1 500 € : preuve libre.");
+Q(6,"TD : vente de voiture à 2 000 €, un seul exemplaire signé. Écrit parfait ?",["Oui","Non, il faut un double pour un contrat synallagmatique"],[1],"Et > 1 500 € : écrit exigé.");
+
+/* CHAP 7 – hors cours (DS 2019) */
+Q(7,"Un mineur a :",["Une incapacité de jouissance","Une incapacité d'exercice","Aucune incapacité",NONE],[1],"Il est titulaire de droits mais ne peut pas tous les exercer.",1);
+Q(7,"La tutelle est :",["Une incapacité de jouissance","Une incapacité de protection","Une capacité d'exercice renforcée",NONE],[1],"Le majeur protégé est sans capacité d'exercice.");
+Q(7,"La personnalité juridique : (plusieurs réponses possibles)",["Commence à la naissance (né vivant et viable)","Peut commencer dès la conception quand il y va de son intérêt","Disparaît à la mort","Se perd par la mort civile"],[0,1,2],"Il n'y a plus de mort civile.",1);
+Q(7,"Une personne disparue en mer est considérée :",["Décédée immédiatement","Absente, avec une attente de 10 ans","Morte civilement",NONE],[1],"Selon le corrigé du DS 2019. La disparition en mer relève en réalité d'une procédure distincte : retiens la réponse du corrigé pour le DS.",1);
+Q(7,"Le nom de famille s'acquiert par : (plusieurs réponses possibles)",["Filiation","Mariage","Choix de n'importe quel nom","Adoption simple uniquement"],[0,1],"Corrigé du DS.",1);
+Q(7,"Comment naît une personne morale ? (plusieurs réponses possibles)",["Volonté des membres","Rédaction des statuts","Immatriculation","Décision du juge d'instruction"],[0,1,2],"L'immatriculation lui donne la personnalité.");
+Q(7,"La nationalité d'une personne morale est déterminée par :",["Le lieu de création","Le siège social","Le lieu de l'activité principale",NONE],[1],"Siège social.");
+Q(7,"Une récolte de pommes à venir est :",["Un immeuble par nature","Un meuble par anticipation","Une chose commune",NONE],[1],"Corrigé du DS.",1);
+Q(7,"Une chose fongible est :",["Un corps certain","Une chose de genre, interchangeable","Une chose commune",NONE],[1],"Corrigé du DS.",1);
+Q(7,"Une chose commune :",["Appartient à l'État","N'appartient à personne et est d'usage commun","Est un meuble par anticipation",NONE],[1],"Corrigé du DS.",1);
+Q(7,"Droits patrimoniaux : (plusieurs réponses possibles)",["Réels","Personnels","Intellectuels","Droits de la personnalité"],[0,1,2],"Les droits de la personnalité sont extrapatrimoniaux.",1);
+Q(7,"Le patrimoine est : (plusieurs réponses possibles)",["Une émanation de la personne","Une universalité de droit","Indivisible","Cessible en bloc"],[0,1,2],"Il est incessible : on cède les éléments, pas le patrimoine.",1);
+Q(7,"Quels sont les éléments du contrat de travail ? (plusieurs réponses possibles)",["Prestation de travail","Rémunération","Lien de subordination","Écrit obligatoire"],[0,1,2],"L'écrit n'est pas nécessaire.",1);
+Q(7,"Le CDI doit-il obligatoirement être écrit ?",["Oui","Non"],[1],"Corrigé du DS.",1);
+Q(7,"Période d'essai d'un CDI pour un employé :",["1 mois","2 mois","3 mois","4 mois"],[1],"Ouvriers et employés : 2 mois.",1);
+Q(7,"Période d'essai d'un CDI pour un cadre :",["2 mois","3 mois","4 mois","6 mois"],[2],"Cadres : 4 mois (art. L1221-19). Le corrigé du DS 2019 notait « aucune réponse juste » sur une version dont les options différaient : retiens 4 mois.");
+Q(7,"Un CDD peut être conclu notamment pour :",["Un surcroît d'activité","Pourvoir durablement un emploi permanent","Éviter le préavis",NONE],[0],"Corrigé du DS.",1);
+Q(7,"La durée maximale d'un CDD est en principe de :",["6 mois","12 mois","18 mois","24 mois"],[2],"Variable selon le motif.",1);
+Q(7,"Le CDD doit être transmis au salarié dans :",["24 heures","2 jours ouvrables","8 jours","1 mois"],[1],"Corrigé du DS.",1);
+Q(7,"L'indemnité de fin de CDD est de :",["5 %","10 % (6 % possible)","20 %",NONE],[1],"Indemnité de précarité.",1);
+Q(7,"Le CDD peut être rompu avant terme : (plusieurs réponses possibles)",["Commun accord","Faute grave","Force majeure","Simple changement d'avis de l'employeur"],[0,1,2],"Plus : inaptitude constatée par le médecin du travail.");
+Q(7,"La suspension d'un CDD :",["Fait obstacle à l'échéance du terme","Ne fait pas obstacle à l'échéance du terme"],[1],"Corrigé du DS.",1);
+Q(7,"L'employeur peut-il interdire totalement Internet aux salariés ?",["Oui, la loi le prévoit","Aucune interdiction totale n'est prévue par la CNIL ou la jurisprudence"],[1],"Corrigé du DS.",1);
+Q(7,"Le nomadisme est :",["Un métier mobile avec des tâches à distance, sans passage obligé par l'entreprise","Un contrat saisonnier","Un type de CDD",NONE],[0],"Corrigé du DS.",1);
+Q(7,"Le droit de l'UE est : (plusieurs réponses possibles)",["Autonome","Souverain","Direct","Un droit national"],[0,1,2],"Originaire et dérivé.",1);
+Q(7,"Recommandations et avis de l'UE :",["Obligatoires","Non obligatoires",NONE],[1],"Corrigé du DS.",1);
+Q(7,"Le droit à un procès équitable est garanti par :",["L'article 6 de la CEDH","L'article 5 du Code civil","L'article 1 du Code pénal",NONE],[0],"Procès entendu publiquement, délai raisonnable, tribunal indépendant et impartial.",1);
+Q(7,"Les principes de la justice incluent : (plusieurs réponses possibles)",["Publicité","Double degré","Gratuité","Autorité de la chose jugée"],[0,1,2,3],"Aussi : continuité, force exécutoire, indépendance.",1);
+Q(7,"Quelles juridictions sont permanentes ? (plusieurs réponses possibles ; corrigé 2019, avant la réforme de 2020)",["TGI et tribunal d'instance","Tribunal de police","Tribunal administratif","Cour d'assises"],[0,1,2],"La cour d'assises n'est pas permanente (session).",1);
+
+</script>
+<script>
+window.__PWA=true;
+'use strict';
+const CHAP = {1:"Définition et finalité du droit",2:"Les sources du droit",3:"L'organisation de la justice",4:"L'action en justice",5:"Les modes alternatifs de règlement",6:"La preuve des droits",7:"Hors cours : personnes, biens, travail, UE"};
+const CHAP_S = {1:"Définition",2:"Sources",3:"Justice",4:"Action",5:"MARD",6:"Preuve",7:"Hors cours"};
+const CHIFFRES = [
+ ["Prescription de droit commun","5 ans, dès la connaissance des faits","Art. 2224 C. civ."],
+ ["Délai butoir","20 ans","Art. 2232 C. civ."],
+ ["Obligations entre commerçants","5 ans","L110-4 C. com."],
+ ["Garantie décennale","10 ans dès la réception","Art. 1792 C. civ."],
+ ["Usucapion","30 ans","Art. 2272 C. civ."],
+ ["Actions réelles immobilières","30 ans","Cours chap. 4"],
+ ["Propriété","Imprescriptible","Art. 2227 C. civ."],
+ ["Appel","1 mois (forclusion)","Art. 538 CPC"],
+ ["Pourvoi en cassation","2 mois (forclusion)","Art. 612 CPC"],
+ ["Interruption de la prescription","Maintenue même si l'acte est annulé pour vice de forme","Art. 2241 C. civ."],
+ ["Responsabilité pour faute","Réparer le dommage causé","Art. 1240 C. civ."],
+ ["Effet relatif du contrat","Seulement entre les parties","Art. 1199 C. civ."],
+ ["Traité > loi","Le traité publié l'emporte","Art. 55 Const."],
+ ["Entrée en vigueur de la loi","Date prévue, sinon lendemain de la publication","Art. 1 C. civ."],
+ ["QPC","Question prioritaire de constitutionnalité","Art. 61-1 Const."],
+ ["Intérêt à agir","Action ouverte à qui a un intérêt légitime","Art. 31 CPC"],
+ ["Prud'hommes, compétence territoriale","Lieu du travail","R1412-1 C. trav."],
+ ["Preuve d'un acte juridique","Écrit obligatoire au-delà de 1 500 €","C. civ."],
+ ["Père présumé","Enfant conçu pendant le mariage","Art. 312 C. civ."],
+ ["Charge de la preuve","Demandeur d'abord, puis défendeur","Art. 1353 C. civ."],
+ ["Réunion d'information (MARD)","Absence : amende civile jusqu'à 10 000 €","Art. 1533-3 CPC"],
+ ["Tentative amiable obligatoire","Paiement ≤ 5 000 €, voisinage, bornage, plantations",""],
+ ["Tribunal de proximité","Jusqu'à 10 000 €",""],
+ ["Médiation / conciliateur sans réponse","3 mois (renouvelable une fois pour la médiation)",""],
+ ["CDD","18 mois maximum, 10 % de précarité, contrat remis sous 2 jours ouvrables",""],
+ ["Période d'essai CDI","Employés 2 mois, agents de maîtrise 3 mois, cadres 4 mois","Art. L1221-19"],
+];
+
+/* ---------- utilitaires ---------- */
+const $ = (s,e=document)=>e.querySelector(s);
+function h(tag,attrs,...kids){
+  const e=document.createElement(tag);
+  for(const k in (attrs||{})){
+    const v=attrs[k];
+    if(k==='class')e.className=v; else if(k==='on'){for(const ev in v)e.addEventListener(ev,v[ev]);}
+    else if(k==='html')e.innerHTML=v; else if(v===true)e.setAttribute(k,''); else if(v!==false&&v!=null)e.setAttribute(k,v);
+  }
+  for(const c of kids.flat()){ if(c==null||c===false)continue; e.append(c.nodeType?c:document.createTextNode(c)); }
+  return e;
+}
+const svg = (d)=>h('span',{html:`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`}).firstChild;
+const ICON={
+  home:'<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>',
+  flux:'<rect x="6" y="3" width="12" height="18" rx="3"/><path d="M10 8h4M10 12h4"/>',
+  rev:'<path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/>',
+  cours:'<path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',
+  chev:'<path d="M9 5l7 7-7 7"/>', back:'<path d="M15 5l-7 7 7 7"/>', x:'<path d="M6 6l12 12M18 6L6 18"/>',
+  mark:'<path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z"/>',
+  play:'<path d="M8 5l11 7-11 7z"/>', pause:'<path d="M8 5v14M16 5v14"/>', check:'<path d="M5 12l5 5 9-10"/>'
+};
+const ic = k=>svg(ICON[k]);
+function hash(s){let x=5381;for(let i=0;i<s.length;i++)x=((x<<5)+x+s.charCodeAt(i))|0;return (x>>>0).toString(36)}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const DAY=86400000;
+const dkey=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const plural=(n,a,b)=>n+' '+(n>1?b:a);
+
+CARDS.forEach(c=>c.id='c'+hash(c.q));
+QCM.forEach(q=>q.id='q'+hash(q.q));
+
+/* ---------- stockage ---------- */
+const KEY='droit-revision-v1';
+let mem=null;
+function blank(){return {cards:{},qs:{},seen:{},days:{},intro:{d:'',n:0},set:{ds:'',newPerDay:10}}}
+function load(){
+  try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);return Object.assign(blank(),o,{set:Object.assign(blank().set,o.set||{})})}}catch(e){}
+  return mem||blank();
+}
+let S=load();
+function save(){mem=S;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function bump(){const k=dkey();S.days[k]=(S.days[k]||0)+1}
+function streak(){let n=0,t=Date.now();if(!S.days[dkey(t)])t-=DAY;while(S.days[dkey(t)]){n++;t-=DAY}return n}
+function dsDays(){if(!S.set.ds)return null;const d=Math.ceil((new Date(S.set.ds+'T00:00:00')-Date.now())/DAY);return d}
+
+/* ---------- répétition espacée ---------- */
+function st(id){return S.cards[id]}
+function isNew(id){const s=st(id);return !s||!s.r&&!s.l&&!s.f}
+function isDue(id,now=Date.now()){const s=st(id);return !!s&&s.d<=now}
+function intervalCap(){const d=dsDays();if(d==null)return 90;return Math.max(1,Math.floor(Math.max(d,1)*0.4))}
+function plan(s,g){
+  const e=s&&s.e||2.3,r=s&&s.r||0,i=s&&s.i||0;
+  if(g===0)return {i:0,e:Math.max(1.3,e-.2),r:0,l:(s&&s.l||0)+1,min:true};
+  let ni;
+  if(r===0)ni=g===3?3:1;
+  else if(r===1)ni=g===1?2:g===2?3:6;
+  else ni=i*(g===1?1.2:g===2?e:e*1.3);
+  const ne=g===1?Math.max(1.3,e-.15):g===3?e+.1:e;
+  return {i:Math.min(intervalCap(),Math.max(1,Math.round(ni))),e:ne,r:r+1,l:s&&s.l||0};
+}
+function fmtIvl(p){if(p.min)return '< 10 min';const d=p.i;if(d<7)return d+' j';if(d<30)return Math.round(d/7)+' sem.';return Math.round(d/30)+' mois'}
+function grade(id,g){
+  const s=st(id),p=plan(s,g);
+  if(!s||isNew(id)){if(S.intro.d!==dkey())S.intro={d:dkey(),n:0};S.intro.n++}
+  S.cards[id]={i:p.i,e:p.e,r:p.r,l:p.l,d:p.min?Date.now():Date.now()+p.i*DAY,t:Date.now()};
+  bump();save();
+}
+function mastery(id){const s=st(id);if(!s||!s.r)return 0;return Math.min(1,.15+s.i/21)}
+function chapMastery(ch){const l=CARDS.filter(c=>c.ch===ch);return l.reduce((a,c)=>a+mastery(c.id),0)/l.length}
+function totalMastery(){return CARDS.reduce((a,c)=>a+mastery(c.id),0)/CARDS.length}
+function dueList(pool=CARDS){const now=Date.now();return pool.filter(c=>!isNew(c.id)&&isDue(c.id,now))}
+function newList(pool=CARDS){return pool.filter(c=>isNew(c.id))}
+function newAllowance(){const t=S.intro.d===dkey()?S.intro.n:0;return Math.max(0,S.set.newPerDay-t)}
+function buildQueue(pool=CARDS,max=30){
+  const due=shuffle(dueList(pool));
+  const fresh=newList(pool).slice(0,newAllowance());
+  return shuffle(due.concat(fresh)).slice(0,max);
+}
+
+/* ---------- navigation ---------- */
+const main=$('#main'),tabs=$('#tabs');
+let stack=[],curTab='home';
+function mount(el,{noscroll=false,tabs:showTabs=true}={}){
+  main.replaceChildren(el);main.classList.toggle('noscroll',noscroll);tabs.classList.toggle('hide',!showTabs);main.scrollTop=0;
+}
+function goTab(t){curTab=t;stack=[];tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',b.dataset.t===t?'page':'false'));show(t)}
+function show(t){stopAuto();({home:viewHome,flux:()=>viewFlux(),rev:viewRev,cours:viewCours})[t]()}
+function push(fn){stack.push(fn);fn()}
+function pop(){stack.pop();const f=stack[stack.length-1];if(f)f();else show(curTab)}
+function backBtn(label='Retour'){return h('button',{class:'back',on:{click:pop}},ic('back'),label)}
+function chevRow(title,sub,end,onclick){
+  return h('button',{class:'row',on:{click:onclick}},h('div',{class:'t'},h('b',{},title),sub?h('span',{},sub):null),end?h('span',{class:'end'},end):null,chev());
+}
+function chev(){const s=ic('chev');s.setAttribute('class','chev');return s}
+function confirmDlg(msg,okLabel,onOk){
+  const d=h('div',{class:'dlg',role:'dialog','aria-modal':'true'},h('div',{class:'box'},h('p',{},msg),
+    h('div',{class:'two'},h('button',{class:'btn soft',on:{click:()=>d.remove()}},'Annuler'),h('button',{class:'btn main',on:{click:()=>{d.remove();onOk()}}},okLabel))));
+  document.body.append(d);d.querySelector('button.main').focus();
+}
+
+/* ---------- accueil ---------- */
+function viewHome(){
+  const due=dueList().length,fresh=Math.min(newAllowance(),newList().length),total=due+fresh;
+  const mins=Math.max(1,Math.round(Math.min(total,30)*0.35));
+  const d=dsDays();
+  const el=h('div',{class:'page'},
+    h('div',{class:'top'},h('div',{class:'muted small'},d!=null&&d>=0?`DS dans ${plural(d,'jour','jours')}`:' '),
+      h('button',{class:'iconbtn','aria-label':'Réglages',on:{click:()=>push(viewSettings)}},ic('gear'))),
+    h('h1',{},'Droit'),
+    h('p',{class:'lead'},'')
+  );
+  el.querySelector('.lead').textContent=total>0?(due>0?`${plural(due,'carte','cartes')} à revoir aujourd'hui.`:`${plural(fresh,'nouvelle carte','nouvelles cartes')} t'attendent.`):"Tout est à jour pour aujourd'hui.";
+  el.append(
+    h('button',{class:'cta main',on:{click:()=>push(()=>startCards(CARDS))}},h('b',{},'Session sérieuse'),
+      h('span',{},total>0?(due>0?`${due} à revoir, ${fresh} nouvelles, environ ${mins} min`:`${fresh} nouvelles, environ ${mins} min`):'Refaire une série sur tout le programme')),
+    h('button',{class:'cta soft',on:{click:()=>goTab('flux')}},h('b',{},'Flux passif'),h('span',{},'Lis sans effort : une idée par écran, deux minutes suffisent'))
+  );
+  el.append(h('h2',{},'Chapitres'));
+  const g=h('div',{class:'group'});
+  for(let ch=1;ch<=7;ch++){
+    const m=Math.round(chapMastery(ch)*100);
+    g.append(h('button',{class:'row',on:{click:()=>push(()=>viewChapter(ch))}},
+      h('div',{class:'t'},h('b',{},(ch<7?`Chapitre ${ch}. `:'')+CHAP[ch]),h('div',{class:'bar'},h('i',{style:`width:${m}%`}))),
+      h('span',{class:'end'},m+' %'),chev()));
+  }
+  el.append(g);
+  const qDone=Object.values(S.qs),ok=qDone.filter(x=>x.ok>0).length;
+  const sk=streak();
+  el.append(h('p',{class:'muted small',style:'margin:18px 4px 0'},
+    `Maîtrise globale ${Math.round(totalMastery()*100)} %. `+(sk>0?`Série en cours : ${plural(sk,'jour','jours')}. `:'')+(qDone.length?`QCM réussis au moins une fois : ${ok} sur ${QCM.length}.`:'')));
+  mount(el);
+}
+
+/* ---------- chapitre ---------- */
+function viewChapter(ch){
+  const pool=CARDS.filter(c=>c.ch===ch),qn=QCM.filter(q=>q.ch===ch).length;
+  const el=h('div',{class:'page'},h('div',{class:'top'},backBtn()),h('h1',{style:'font-size:28px'},(ch<7?`Chapitre ${ch}. `:'')+CHAP[ch]));
+  if(ch===7)el.append(h('div',{class:'note'},'Ces notions viennent du DS 2019 et de mes connaissances, pas de ton cours écrit. Vérifie-les quand le cours arrivera.'));
+  const due=dueList(pool).length;
+  el.append(h('div',{class:'group',style:'margin-top:16px'},
+    chevRow('Cartes',`${pool.length} cartes, ${due} à revoir`,'',()=>push(()=>startCards(pool))),
+    chevRow('QCM',`${qn} questions`,'',()=>push(()=>startQcm(QCM.filter(q=>q.ch===ch),{title:CHAP_S[ch]}))),
+    chevRow('Flux passif','Lire sans effort','',()=>{goTab('flux');viewFlux(ch)}),
+    chevRow('Fiche de cours','Tout relire, en clair','',()=>push(()=>viewFiche(ch)))
+  ));
+  mount(el);
+}
+
+/* ---------- session de cartes (rappel actif + répétition espacée) ---------- */
+function startCards(pool){
+  const q=buildQueue(pool);
+  if(!q.length){
+    const el=h('div',{class:'page'},h('div',{class:'top'},backBtn()),h('h1',{},'Rien à revoir'),
+      h('p',{class:'muted'},''),
+      h('button',{class:'btn main',style:'margin-top:20px',on:{click:()=>{const l=shuffle(pool).slice(0,20);runCards(l,true)}}},'Refaire 20 cartes au hasard'));
+    el.querySelector('p').textContent="Toutes les cartes sont à jour. Tu peux refaire une série pour t'entraîner quand même, ou lire le flux passif.";
+    mount(el);return;
+  }
+  runCards(q,false);
+}
+function runCards(queue,free){
+  let total=queue.length,done=0,again=0,i=0,shown=false;
+  const q=queue.slice();
+  function render(){
+    if(!q.length)return finish();
+    const c=q[0],long=c.a.length>150;
+    const body=h('div',{class:'body'},
+      h('div',{class:'chap'},`Chapitre ${c.ch} · ${CHAP_S[c.ch]}`+(c.cas?' · Cas pratique':'')+(c.p?' · Piège':'')),
+      h('div',{class:'q'+(c.cas?' cas':'')},c.q));
+    const foot=h('div',{class:'foot'});
+    if(!shown){
+      body.append(h('p',{class:'muted small',style:'margin-top:22px'},'Essaie de répondre de tête, puis vérifie.'));
+      foot.append(h('button',{class:'btn main',on:{click:()=>{shown=true;render()}}},'Voir la réponse'));
+    }else{
+      body.append(h('div',{class:'ans'+(long?' long':'')},c.a));
+      const s=st(c.id),labels=['Encore','Difficile','Bien','Facile'];
+      foot.append(h('div',{class:'grades'},labels.map((l,g)=>
+        h('button',{class:'g'+g,on:{click:()=>answer(c,g)}},l,h('span',{},fmtIvl(plan(s,g)))))));
+    }
+    const head=h('div',{class:'head'},
+      h('button',{class:'iconbtn','aria-label':'Terminer',on:{click:()=>{stack=[];show(curTab)}}},ic('x')),
+      h('div',{class:'track'},h('i',{style:`width:${Math.round(done/total*100)}%`})),
+      h('div',{class:'count'},`${done}/${total}`));
+    mount(h('div',{class:'sess'},head,body,foot),{tabs:false});
+  }
+  function answer(c,g){
+    if(!free)grade(c.id,g);else bump();
+    q.shift();shown=false;
+    if(g===0){again++;q.splice(Math.min(q.length,4),0,c)}else done++;
+    render();
+  }
+  function finish(){
+    const el=h('div',{class:'page'},h('h1',{},'Série terminée'),
+      h('p',{class:'lead'},`${plural(total,'carte revue','cartes revues')}`+(again?`, dont ${again} à refaire`:'')+'.'),
+      h('p',{class:'muted'},''),
+      h('button',{class:'btn main',style:'margin-top:24px',on:{click:()=>{stack=[];goTab('home')}}},'Terminer'));
+    el.querySelector('.muted').textContent=free?"Série libre : ton planning n'a pas été modifié.":'Les cartes difficiles reviendront bientôt, les faciles beaucoup plus tard.';
+    mount(el);
+  }
+  render();
+}
+
+/* ---------- QCM ---------- */
+function weightedPick(pool,n){
+  const w=pool.map(q=>{const s=S.qs[q.id];return !s?2:(s.last===false?3:1)});
+  const out=[],idx=pool.map((_,i)=>i);
+  while(out.length<n&&idx.length){
+    let tot=0;idx.forEach(i=>tot+=w[i]);let r=Math.random()*tot,k=0;
+    for(;k<idx.length;k++){r-=w[idx[k]];if(r<=0)break}
+    k=Math.min(k,idx.length-1);out.push(pool[idx[k]]);idx.splice(k,1);
+  }
+  return out;
+}
+function startQcm(pool,opt={}){
+  const list=opt.exam?weightedPick(pool,20):(opt.all?shuffle(pool):weightedPick(pool,Math.min(20,pool.length)));
+  if(!list.length){mount(h('div',{class:'page'},h('div',{class:'top'},backBtn()),h('h1',{},'Rien ici'),h('p',{class:'muted'},'Aucune question disponible pour le moment.')));return}
+  runQcm(list,opt);
+}
+function runQcm(list,opt){
+  let i=0,chosen=new Set(),checked=false,results=[],timer=null,left=opt.exam?17*60:0,order=[];
+  const exam=!!opt.exam;
+  function prep(){const q=list[i];const none=q.o.indexOf(NONE);const idx=q.o.map((_,k)=>k).filter(k=>k!==none);order=shuffle(idx);if(none>=0)order.push(none)}
+  function tick(){left--;const t=$('.timer');if(t)t.textContent=fmt(left);if(left<=0){clearInterval(timer);timer=null;finish(true)}}
+  const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  function quit(){if(timer)clearInterval(timer);stack=[];show(curTab)}
+  function render(){
+    const q=list[i],multi=q.a.length>1;
+    const head=h('div',{class:'head'},h('button',{class:'iconbtn','aria-label':'Quitter',on:{click:()=>confirmDlg('Quitter ce QCM ? Les réponses données ne seront pas comptées pour le score.','Quitter',quit)}},ic('x')),
+      h('div',{class:'track'},h('i',{style:`width:${Math.round(i/list.length*100)}%`})),
+      exam?h('div',{class:'timer'},fmt(left)):null,h('div',{class:'count'},`${i+1}/${list.length}`));
+    const body=h('div',{class:'body'},h('div',{class:'chap'},`Chapitre ${q.ch} · ${CHAP_S[q.ch]}`+(q.ds?' · Style DS 2019':'')),h('div',{class:'q'},q.q));
+    if(multi&&!/plusieurs/.test(q.q))body.append(h('div',{class:'multi'},'Plusieurs réponses possibles'));
+    const box=h('div',{class:'opts',role:multi?'group':'radiogroup'});
+    order.forEach(k=>{
+      const b=h('button',{class:'opt','aria-pressed':chosen.has(k)?'true':'false',on:{click:()=>{
+        if(checked)return;
+        if(multi||/plusieurs/.test(q.q)){chosen.has(k)?chosen.delete(k):chosen.add(k)}else{chosen=new Set([k])}
+        render();
+      }}},h('span',{class:'mk '+((multi||/plusieurs/.test(q.q))?'c':'r')}),h('span',{},q.o[k]));
+      if(checked){
+        const good=q.a.includes(k),pick=chosen.has(k);
+        b.disabled=true;
+        if(good&&pick)b.classList.add('ok');else if(!good&&pick)b.classList.add('ko');else if(good)b.classList.add('miss');
+      }
+      box.append(b);
+    });
+    body.append(box);
+    const foot=h('div',{class:'foot'});
+    if(!checked){
+      foot.append(h('button',{class:'btn main',disabled:chosen.size===0,on:{click:validate}},exam?(i<list.length-1?'Question suivante':'Terminer l\'examen'):'Valider'));
+    }else{
+      const r=results[results.length-1];
+      body.append(h('div',{class:'verdict '+(r.ok?'ok':'ko')},r.ok?'Correct':'Incorrect'),h('div',{class:'expl'},q.e));
+      foot.append(h('button',{class:'btn main',on:{click:next}},i<list.length-1?'Question suivante':'Voir le résultat'));
+    }
+    mount(h('div',{class:'sess'},head,body,foot),{tabs:false});
+  }
+  function validate(){
+    const q=list[i];
+    const ok=q.a.length===chosen.size&&q.a.every(k=>chosen.has(k));
+    results.push({q,ok,picked:[...chosen]});
+    const s=S.qs[q.id]||{ok:0,ko:0};if(ok)s.ok++;else s.ko++;s.last=ok;S.qs[q.id]=s;bump();save();
+    if(exam){next();return}
+    checked=true;render();
+  }
+  function next(){
+    if(i>=list.length-1)return finish(false);
+    i++;chosen=new Set();checked=false;prep();render();
+  }
+  function finish(timeout){
+    if(timer)clearInterval(timer);
+    if(timeout){while(results.length<list.length){const q=list[results.length];results.push({q,ok:false,picked:[],skipped:true});const s=S.qs[q.id]||{ok:0,ko:0};s.ko++;s.last=false;S.qs[q.id]=s}save()}
+    const n=results.filter(r=>r.ok).length,wrong=results.filter(r=>!r.ok);
+    const el=h('div',{class:'page'},h('div',{class:'score'},`${n}/${list.length}`),
+      h('p',{class:'lead'},n===list.length?'Sans faute.':wrong.length+(wrong.length>1?' réponses à revoir.':' réponse à revoir.')),
+      timeout?h('p',{class:'muted'},'Temps écoulé : les questions restantes comptent comme fausses.'):null);
+    if(wrong.length){
+      el.append(h('h2',{},'À revoir'));
+      const g=h('div',{class:'group'});
+      wrong.forEach(r=>{
+        const good=r.q.a.map(k=>r.q.o[k]).join(' ; ');
+        g.append(h('div',{class:'row',style:'display:block'},h('b',{style:'font-weight:600'},r.q.q),
+          h('div',{style:'margin-top:6px;color:var(--ok);font-weight:550'},good),h('div',{class:'muted small',style:'margin-top:4px'},r.q.e)));
+      });
+      el.append(g);
+    }
+    el.append(h('button',{class:'btn main',style:'margin-top:24px',on:{click:()=>{stack=[];goTab('rev')}}},'Terminer'));
+    mount(el);
+  }
+  prep();render();
+  if(exam)timer=setInterval(tick,1000);
+}
+
+/* ---------- onglet Réviser ---------- */
+function viewRev(){
+  const errs=QCM.filter(q=>S.qs[q.id]&&S.qs[q.id].last===false);
+  const cas=CARDS.filter(c=>c.cas);
+  const el=h('div',{class:'page'},h('h1',{},'Réviser'),
+    h('h2',{},'Cartes'),
+    h('div',{class:'group'},
+      chevRow('Session sérieuse',`${dueList().length} à revoir, ${Math.min(newAllowance(),newList().length)} nouvelles`,'',()=>push(()=>startCards(CARDS))),
+      chevRow('Cas pratiques',`${cas.length} situations de TD`,'',()=>push(()=>startCards(cas)))),
+    h('h2',{},'QCM'),
+    h('div',{class:'group'},
+      chevRow('Entraînement','20 questions, correction après chaque réponse','',()=>push(()=>startQcm(QCM,{title:'Mélange'}))),
+      chevRow('Examen blanc','20 questions en 17 minutes, correction à la fin','',()=>push(()=>startQcm(QCM,{exam:true}))),
+      chevRow('Style DS 2019',`${QCM.filter(q=>q.ds).length} questions inspirées du corrigé`,'',()=>push(()=>startQcm(QCM.filter(q=>q.ds),{title:'DS'}))),
+      chevRow('Mes erreurs',errs.length?`${plural(errs.length,'question','questions')} à refaire`:'Aucune erreur en attente','',errs.length?()=>push(()=>startQcm(errs,{all:true,title:'Erreurs'})):()=>{})),
+    h('h2',{},'Par chapitre'),
+    h('div',{class:'group'},[1,2,3,4,5,6,7].map(ch=>chevRow((ch<7?`Chapitre ${ch}. `:'')+CHAP[ch],'','',()=>push(()=>viewChapter(ch)))))
+  );
+  mount(el);
+}
+
+/* ---------- Cours ---------- */
+function viewCours(){
+  const el=h('div',{class:'page'},h('h1',{},'Cours'));
+  const inp=h('input',{class:'search',type:'search',placeholder:'Chercher dans le cours','aria-label':'Chercher dans le cours'});
+  const res=h('div');
+  const base=h('div');
+  base.append(h('div',{class:'group',style:'margin-top:16px'},[1,2,3,4,5,6,7].map(ch=>chevRow((ch<7?`Chapitre ${ch}. `:'')+CHAP[ch],`${CARDS.filter(c=>c.ch===ch).length} fiches`,'',()=>push(()=>viewFiche(ch))))),
+    h('h2',{},'À savoir par cœur'),
+    h('div',{class:'group'},chevRow('Chiffres, délais et articles','',' ',()=>push(viewChiffres)),chevRow('Pourquoi cette méthode','Ce qui marche pour retenir','',()=>push(viewMethode))));
+  inp.addEventListener('input',()=>{
+    const t=inp.value.trim().toLowerCase();res.replaceChildren();
+    if(t.length<2){base.hidden=false;return}
+    base.hidden=true;
+    const hits=CARDS.filter(c=>(c.q+' '+c.a).toLowerCase().includes(t)).slice(0,40);
+    if(!hits.length){res.append(h('p',{class:'muted',style:'margin-top:20px'},'Aucun résultat. Essaie un mot plus court.'));return}
+    res.append(h('div',{class:'group fiche',style:'padding:4px 16px;margin-top:16px'},hits.map(qa)));
+  });
+  el.append(inp,res,base);mount(el);
+}
+function qa(c){return h('div',{class:'qa'},h('b',{},c.q,c.p?[' ',h('span',{class:'pill'},'Piège')]:null),h('div',{},c.a))}
+function viewFiche(ch){
+  const el=h('div',{class:'page'},h('div',{class:'top'},backBtn()),h('h1',{style:'font-size:28px'},(ch<7?`Chapitre ${ch}. `:'')+CHAP[ch]));
+  if(ch===7)el.append(h('div',{class:'note'},'À vérifier avec ton cours quand il arrivera : ces notions viennent du DS 2019.'));
+  el.append(h('div',{class:'group fiche',style:'padding:4px 16px;margin-top:16px'},CARDS.filter(c=>c.ch===ch&&!c.cas).map(qa)));
+  const cs=CARDS.filter(c=>c.ch===ch&&c.cas);
+  if(cs.length)el.append(h('h2',{},'Cas pratiques'),h('div',{class:'group fiche',style:'padding:4px 16px'},cs.map(qa)));
+  mount(el);
+}
+function viewChiffres(){
+  const el=h('div',{class:'page'},h('div',{class:'top'},backBtn()),h('h1',{style:'font-size:28px'},'Chiffres, délais, articles'),
+    h('div',{class:'group tbl',style:'margin-top:16px'},CHIFFRES.map(r=>h('div',{class:'row'},h('div',{class:'t'},h('b',{},r[0]),h('span',{style:'font:15px/1.4 var(--serif);color:var(--ink)'},r[1])),r[2]?h('span',{class:'end',style:'font-size:13px'},r[2]):null))));
+  mount(el);
+}
+function viewMethode(){
+  const P=[
+    ['Se tester plutôt que relire',"Chercher la réponse dans sa tête fixe bien mieux le souvenir que relire (Roediger et Karpicke, 2006). Les cartes et les QCM de la session sérieuse t'obligent à répondre avant de voir la solution."],
+    ['Espacer les révisions',"Revoir juste avant d'oublier ancre durablement (Cepeda et coll., 2006). Une carte réussie revient plus tard, une carte ratée revient dans la session. Si tu règles la date du DS, aucune carte n'est repoussée au-delà."],
+    ['Mélanger les chapitres','Alterner les thèmes aide à distinguer des notions proches : prescription et forclusion, conciliation et médiation, acte et fait. La session mélange donc les chapitres.'],
+    ['Corriger tout de suite','Le retour immédiat sur une erreur la remplace par la bonne réponse. Chaque QCM explique la réponse, et les questions ratées reviennent plus souvent.'],
+    ['Lire en passif, sans pression','Le flux passif ne remplace pas la session sérieuse mais il garde les notions familières entre deux révisions. Ce que tu as marqué « à revoir » entre dans ton planning.'],
+    ['Ce que la science ne recommande pas','Surligner et relire sont peu efficaces seuls (Dunlosky et coll., 2013). Garde-les pour la découverte du cours, pas pour apprendre par cœur.']
+  ];
+  const el=h('div',{class:'page'},h('div',{class:'top'},backBtn()),h('h1',{style:'font-size:28px'},'Pourquoi cette méthode'),
+    h('p',{class:'muted'},"Le droit se retient surtout par cœur, avec des distinctions fines. Voici ce que fait l'appli et pourquoi."),
+    h('div',{class:'group fiche',style:'padding:4px 16px;margin-top:16px'},P.map(p=>h('div',{class:'qa'},h('b',{},p[0]),h('div',{},p[1])))));
+  mount(el);
+}
+
+/* ---------- Réglages ---------- */
+function viewSettings(){
+  const out=h('textarea',{readonly:true,'aria-label':'Sauvegarde','style':'display:none'});
+  const imp=h('textarea',{placeholder:'Colle ici une sauvegarde','aria-label':'Importer une sauvegarde','style':'display:none'});
+  const msg=h('p',{class:'muted small',style:'margin:10px 4px'});
+  const ds=h('input',{type:'date',value:S.set.ds||'','aria-label':'Date du DS',on:{change:e=>{S.set.ds=e.target.value;save();msg.textContent="Date enregistrée. Les intervalles s'adaptent."}}});
+  msg.textContent='';
+  const seg=h('div',{class:'seg'},[5,10,15,20].map(n=>h('button',{'aria-pressed':S.set.newPerDay===n?'true':'false',on:{click:e=>{S.set.newPerDay=n;save();seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.textContent==n?'true':'false'))}}},String(n))));
+  const el=h('div',{class:'page'},h('div',{class:'top'},backBtn()),h('h1',{style:'font-size:28px'},'Réglages'),
+    h('div',{class:'group',style:'margin-top:16px'},
+      h('div',{class:'row'},h('div',{class:'t'},h('b',{},'Date du DS'),h('span',{},'Les cartes reviennent avant cette date')),ds),
+      h('div',{class:'row'},h('div',{class:'t'},h('b',{},'Nouvelles cartes par jour')),seg)),
+    h('h2',{},'Ta progression'),
+    h('p',{class:'muted small',style:'margin:0 4px 10px'},'Elle est enregistrée sur cet appareil. Pour la déplacer ou la protéger, copie la sauvegarde.'),
+    h('div',{class:'group'},
+      h('button',{class:'row',on:{click:()=>{out.style.display='block';out.value=JSON.stringify(S);out.select();let ok=false;try{ok=navigator.clipboard&&navigator.clipboard.writeText(out.value);}catch(e){} Promise.resolve(ok).then(()=>{msg.textContent='Sauvegarde copiée, sinon sélectionne le texte ci-dessus.'}).catch(()=>{msg.textContent='Sélectionne le texte ci-dessus et copie-le.'})}}},h('div',{class:'t'},h('b',{},'Copier la sauvegarde'))),
+      h('button',{class:'row',on:{click:()=>{imp.style.display='block';imp.focus();}}},h('div',{class:'t'},h('b',{},'Restaurer une sauvegarde'))),
+      h('button',{class:'row',on:{click:()=>confirmDlg('Effacer toute ta progression ? Les cartes redeviennent nouvelles.','Effacer',()=>{S=blank();save();msg.textContent='Progression effacée.'})}},h('div',{class:'t'},h('b',{style:'color:var(--ko)'},'Effacer la progression')))),
+    out,imp,
+    h('button',{class:'btn soft',style:'margin-top:10px;display:none',id:'doimp',on:{click:()=>{try{const o=JSON.parse(imp.value);S=Object.assign(blank(),o);save();msg.textContent='Sauvegarde restaurée.';imp.value=''}catch(e){msg.textContent='Cette sauvegarde est illisible. Copie-la en entier.'}}}},'Restaurer'),
+    msg);
+  imp.addEventListener('input',()=>{$('#doimp').style.display=imp.value.trim()?'block':'none'});
+  mount(el);
+}
+
+/* ---------- flux passif ---------- */
+let autoTimer=null,autoOn=false;
+function stopAuto(){autoOn=false;clearTimeout(autoTimer);autoTimer=null}
+function viewFlux(ch){
+  stopAuto();
+  let filter=ch||0;
+  const root=h('div',{class:'flux'});
+  function build(){
+    root.replaceChildren();
+    const pool=CARDS.filter(c=>!filter||c.ch===filter);
+    const list=shuffle(pool);
+    const chips=h('div',{class:'chips',role:'group','aria-label':'Chapitre'},
+      [0,1,2,3,4,5,6,7].map(n=>h('button',{class:'chip','aria-pressed':filter===n?'true':'false',on:{click:()=>{filter=n;build()}}},n?(CHAP_S[n]):'Tout')),
+      h('button',{class:'chip',id:'autob','aria-pressed':'false',on:{click:toggleAuto}},'Lecture auto'));
+    const feed=h('div',{class:'feed'});
+    list.forEach((c,i)=>{
+      const it=h('section',{class:'item','data-i':i});
+      const flagged=st(c.id)&&st(c.id).f;
+      it.append(h('div',{class:'chap'},`Chapitre ${c.ch}`+(c.p?' · Piège':'')+(c.cas?' · Cas':'')),h('div',{class:'q'+(c.cas?' cas':'')},c.q),
+        h('div',{class:'tap'},'Touche pour voir la réponse'),
+        h('div',{class:'ans'+(c.a.length>150?' long':'')},c.a),
+        h('div',{class:'acts'},h('button',{'aria-pressed':flagged?'true':'false',on:{click:e=>{e.stopPropagation();flag(c,e.currentTarget)}}},ic('mark'),'À revoir')));
+      it.addEventListener('click',()=>{it.classList.toggle('open')});
+      feed.append(it);
+    });
+    root.append(chips,feed);
+    // marquer comme vu
+    const io=new IntersectionObserver(es=>es.forEach(e=>{
+      const i=+e.target.dataset.i;
+      if(e.isIntersecting){e.target._t=setTimeout(()=>{const id=list[i].id;S.seen[id]=(S.seen[id]||0)+1;save()},1500)}else clearTimeout(e.target._t);
+    }),{root:feed,threshold:.6});
+    feed.querySelectorAll('.item').forEach(n=>io.observe(n));
+    feed.addEventListener('touchstart',stopAutoUI,{passive:true});feed.addEventListener('wheel',stopAutoUI,{passive:true});
+    root._feed=feed;
+  }
+  function flag(c,btn){
+    const on=btn.getAttribute('aria-pressed')!=='true';
+    btn.setAttribute('aria-pressed',on?'true':'false');
+    if(on){const s=st(c.id);S.cards[c.id]=Object.assign({i:0,e:2.3,r:0,l:0},s||{}, {d:Date.now(),f:1})}
+    else if(S.cards[c.id]&&S.cards[c.id].f){const s=S.cards[c.id];if(!s.r&&!s.l)delete S.cards[c.id];else delete s.f}
+    save();
+  }
+  function stopAutoUI(){if(autoOn){stopAuto();const b=$('#autob');if(b)b.setAttribute('aria-pressed','false')}}
+  function toggleAuto(){
+    const b=$('#autob');
+    if(autoOn){stopAutoUI();return}
+    autoOn=true;b.setAttribute('aria-pressed','true');step();
+  }
+  function curItem(){const feed=root._feed;const hgt=feed.clientHeight;return feed.children[Math.round(feed.scrollTop/hgt)]}
+  function step(){
+    if(!autoOn)return;
+    const it=curItem();if(!it)return stopAutoUI();
+    const qn=it.querySelector('.q').textContent.length,an=it.querySelector('.ans').textContent.length;
+    it.classList.remove('open');
+    autoTimer=setTimeout(()=>{
+      if(!autoOn)return;it.classList.add('open');
+      autoTimer=setTimeout(()=>{
+        if(!autoOn)return;
+        const nx=it.nextElementSibling;if(!nx){stopAutoUI();return}
+        nx.scrollIntoView({behavior:'smooth',block:'start'});
+        autoTimer=setTimeout(step,700);
+      },3000+an*40);
+    },2000+qn*35);
+  }
+  build();
+  mount(root,{noscroll:true});
+}
+
+/* ---------- init ---------- */
+tabs.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>goTab(b.dataset.t)));
+goTab('home');
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')&&window.__PWA){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+</script>
+</body>
+</html>
